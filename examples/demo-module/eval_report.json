@@ -1,0 +1,183 @@
+{
+  "citations": {
+    "total_citations": 11,
+    "verified_count": 11,
+    "missing_count": 0,
+    "accuracy_pct": 100.0,
+    "target_pct": 98.0,
+    "verdict": "PASS",
+    "missing": []
+  },
+  "feynman_precheck_eval": {
+    "eval_type": "deterministic_precheck",
+    "total_planted_flaws": 10,
+    "total_good_explanations": 10,
+    "tp": 10,
+    "fp": 1,
+    "tn": 9,
+    "fn": 0,
+    "recall_pct": 100.0,
+    "precision_pct": 90.91,
+    "f1_pct": 95.24,
+    "target_recall_pct": 90.0,
+    "target_precision_pct": 90.0,
+    "verdict": "PASS",
+    "flaw_cases": [
+      {
+        "case": "Too short",
+        "expected_caught": true,
+        "caught": true,
+        "flags": [
+          "too_short_no_causal_chain",
+          "missing_ground_truth:ast/syntax tree,line/line number"
+        ]
+      },
+      {
+        "case": "AI excuse",
+        "expected_caught": true,
+        "caught": true,
+        "flags": [
+          "framework_or_ai_excuse",
+          "missing_ground_truth:ast/syntax tree,line"
+        ]
+      },
+      {
+        "case": "Framework excuse",
+        "expected_caught": true,
+        "caught": true,
+        "flags": [
+          "too_short_no_causal_chain",
+          "framework_or_ai_excuse",
+          "missing_ground_truth:ast/syntax tree,line"
+        ]
+      },
+      {
+        "case": "Syntax transliteration",
+        "expected_caught": true,
+        "caught": true,
+        "flags": [
+          "too_short_no_causal_chain",
+          "syntax_transliteration_without_intent",
+          "missing_ground_truth:anchor"
+        ]
+      },
+      {
+        "case": "Unpacked jargon",
+        "expected_caught": true,
+        "caught": true,
+        "flags": [
+          "too_short_no_causal_chain",
+          "unpacked_jargon:idempotency,orchestration,pipeline",
+          "missing_ground_truth:processed,duplicate"
+        ]
+      },
+      {
+        "case": "Wrong mechanism",
+        "expected_caught": true,
+        "caught": true,
+        "flags": [
+          "missing_ground_truth:ast/syntax tree"
+        ]
+      },
+      {
+        "case": "Negated truth",
+        "expected_caught": true,
+        "caught": true,
+        "flags": [
+          "missing_ground_truth:line"
+        ]
+      },
+      {
+        "case": "Missing crash mode",
+        "expected_caught": true,
+        "caught": true,
+        "flags": [
+          "too_short_no_causal_chain",
+          "missing_ground_truth:crash,transaction"
+        ]
+      },
+      {
+        "case": "Circular definition",
+        "expected_caught": true,
+        "caught": true,
+        "flags": [
+          "too_short_no_causal_chain",
+          "missing_ground_truth:escape,break"
+        ]
+      },
+      {
+        "case": "Ignored edge case",
+        "expected_caught": true,
+        "caught": true,
+        "flags": [
+          "too_short_no_causal_chain",
+          "missing_ground_truth:escape,nested"
+        ]
+      }
+    ],
+    "good_cases": [
+      {
+        "case": "Repo mapper AST grounding",
+        "expected_caught": false,
+        "caught": false,
+        "flags": []
+      },
+      {
+        "case": "Anchor citation check",
+        "expected_caught": false,
+        "caught": true,
+        "flags": [
+          "missing_ground_truth:anchor"
+        ]
+      },
+      {
+        "case": "Idempotency unpacked",
+        "expected_caught": false,
+        "caught": false,
+        "flags": []
+      },
+      {
+        "case": "Crash consistency",
+        "expected_caught": false,
+        "caught": false,
+        "flags": []
+      },
+      {
+        "case": "SSML portability",
+        "expected_caught": false,
+        "caught": false,
+        "flags": []
+      },
+      {
+        "case": "Nested XML safety",
+        "expected_caught": false,
+        "caught": false,
+        "flags": []
+      },
+      {
+        "case": "Rust regex visibility",
+        "expected_caught": false,
+        "caught": false,
+        "flags": []
+      },
+      {
+        "case": "Deslop subtitle gate",
+        "expected_caught": false,
+        "caught": false,
+        "flags": []
+      },
+      {
+        "case": "Browser vs MP4 split",
+        "expected_caught": false,
+        "caught": false,
+        "flags": []
+      },
+      {
+        "case": "RSI telemetry feedback",
+        "expected_caught": false,
+        "caught": false,
+        "flags": []
+      }
+    ]
+  }
+}

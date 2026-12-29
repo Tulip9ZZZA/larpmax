@@ -1,0 +1,525 @@
+{
+  "schema_version": "1.0",
+  "repo_name": "larpmax",
+  "summary": {
+    "total_files": 8,
+    "total_symbols": 47,
+    "total_internal_edges": 1,
+    "module_count": 2
+  },
+  "modules": [
+    {
+      "id": "mod-01-scripts",
+      "subgoal_group": "scripts",
+      "files": [
+        "scripts/deslop_scan.mjs",
+        "scripts/larpmax.py",
+        "scripts/render.mjs",
+        "scripts/repo_mapper.py",
+        "scripts/ssml_export.py",
+        "scripts/verify_citations.py",
+        "scripts/vo_pauses.py"
+      ],
+      "total_lines": 1561,
+      "recommended_video_minutes": 6,
+      "key_anchors": [
+        "scripts/deslop_scan.mjs:scanText:22",
+        "scripts/deslop_scan.mjs:runSelfTest:79",
+        "scripts/larpmax.py:cmd_map:18-22",
+        "scripts/larpmax.py:cmd_verify:25-46",
+        "scripts/larpmax.py:cmd_cook:49-69",
+        "scripts/larpmax.py:cmd_render:72-76",
+        "scripts/larpmax.py:self_test:79-102",
+        "scripts/larpmax.py:main:105-145",
+        "scripts/render.mjs:printHelp:17",
+        "scripts/render.mjs:parseArgs:36",
+        "scripts/render.mjs:findChrome:59",
+        "scripts/render.mjs:getFreePort:80"
+      ]
+    },
+    {
+      "id": "mod-02-tests",
+      "subgoal_group": "tests",
+      "files": [
+        "tests/test_larpmax.py"
+      ],
+      "total_lines": 87,
+      "recommended_video_minutes": 2,
+      "key_anchors": [
+        "tests/test_larpmax.py:run_cmd:13-20",
+        "tests/test_larpmax.py:TestLarpmaxSeams:23-83",
+        "tests/test_larpmax.py:TestLarpmaxSeams.test_builtin_self_tests:24-39",
+        "tests/test_larpmax.py:TestLarpmaxSeams.test_template_and_demo_pass_deslop:41-48",
+        "tests/test_larpmax.py:TestLarpmaxSeams.test_repo_mapper_on_self_and_citation_check:50-70",
+        "tests/test_larpmax.py:TestLarpmaxSeams.test_no_em_or_en_dashes_in_docs:72-83"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "scripts/deslop_scan.mjs",
+      "language": "javascript",
+      "lines": 105,
+      "symbols": [
+        {
+          "name": "scanText",
+          "kind": "function",
+          "start_line": 22,
+          "end_line": 22,
+          "anchor": "scripts/deslop_scan.mjs:scanText:22"
+        },
+        {
+          "name": "runSelfTest",
+          "kind": "function",
+          "start_line": 79,
+          "end_line": 79,
+          "anchor": "scripts/deslop_scan.mjs:runSelfTest:79"
+        }
+      ],
+      "imports": [
+        "node:assert/strict",
+        "node:fs"
+      ]
+    },
+    {
+      "path": "scripts/larpmax.py",
+      "language": "python",
+      "lines": 149,
+      "symbols": [
+        {
+          "name": "cmd_map",
+          "kind": "function",
+          "start_line": 18,
+          "end_line": 22,
+          "anchor": "scripts/larpmax.py:cmd_map:18-22"
+        },
+        {
+          "name": "cmd_verify",
+          "kind": "function",
+          "start_line": 25,
+          "end_line": 46,
+          "anchor": "scripts/larpmax.py:cmd_verify:25-46"
+        },
+        {
+          "name": "cmd_cook",
+          "kind": "function",
+          "start_line": 49,
+          "end_line": 69,
+          "anchor": "scripts/larpmax.py:cmd_cook:49-69"
+        },
+        {
+          "name": "cmd_render",
+          "kind": "function",
+          "start_line": 72,
+          "end_line": 76,
+          "anchor": "scripts/larpmax.py:cmd_render:72-76"
+        },
+        {
+          "name": "self_test",
+          "kind": "function",
+          "start_line": 79,
+          "end_line": 102,
+          "anchor": "scripts/larpmax.py:self_test:79-102"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "start_line": 105,
+          "end_line": 145,
+          "anchor": "scripts/larpmax.py:main:105-145"
+        }
+      ],
+      "imports": [
+        "__future__",
+        "argparse",
+        "datetime",
+        "json",
+        "pathlib",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "verify_citations"
+      ]
+    },
+    {
+      "path": "scripts/render.mjs",
+      "language": "javascript",
+      "lines": 447,
+      "symbols": [
+        {
+          "name": "printHelp",
+          "kind": "function",
+          "start_line": 17,
+          "end_line": 17,
+          "anchor": "scripts/render.mjs:printHelp:17"
+        },
+        {
+          "name": "parseArgs",
+          "kind": "function",
+          "start_line": 36,
+          "end_line": 36,
+          "anchor": "scripts/render.mjs:parseArgs:36"
+        },
+        {
+          "name": "findChrome",
+          "kind": "function",
+          "start_line": 59,
+          "end_line": 59,
+          "anchor": "scripts/render.mjs:findChrome:59"
+        },
+        {
+          "name": "getFreePort",
+          "kind": "function",
+          "start_line": 80,
+          "end_line": 80,
+          "anchor": "scripts/render.mjs:getFreePort:80"
+        },
+        {
+          "name": "httpGetJson",
+          "kind": "function",
+          "start_line": 91,
+          "end_line": 91,
+          "anchor": "scripts/render.mjs:httpGetJson:91"
+        },
+        {
+          "name": "encodeClientFrame",
+          "kind": "function",
+          "start_line": 108,
+          "end_line": 108,
+          "anchor": "scripts/render.mjs:encodeClientFrame:108"
+        },
+        {
+          "name": "CDPClient",
+          "kind": "class",
+          "start_line": 132,
+          "end_line": 132,
+          "anchor": "scripts/render.mjs:CDPClient:132"
+        },
+        {
+          "name": "launchChromium",
+          "kind": "function",
+          "start_line": 235,
+          "end_line": 235,
+          "anchor": "scripts/render.mjs:launchChromium:235"
+        },
+        {
+          "name": "runFfmpeg",
+          "kind": "function",
+          "start_line": 274,
+          "end_line": 274,
+          "anchor": "scripts/render.mjs:runFfmpeg:274"
+        },
+        {
+          "name": "selfTest",
+          "kind": "function",
+          "start_line": 287,
+          "end_line": 287,
+          "anchor": "scripts/render.mjs:selfTest:287"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "start_line": 299,
+          "end_line": 299,
+          "anchor": "scripts/render.mjs:main:299"
+        },
+        {
+          "name": "captureAt",
+          "kind": "function",
+          "start_line": 351,
+          "end_line": 351,
+          "anchor": "scripts/render.mjs:captureAt:351"
+        }
+      ],
+      "imports": [
+        "node:child_process",
+        "node:crypto",
+        "node:fs",
+        "node:http",
+        "node:net",
+        "node:os",
+        "node:path",
+        "node:url"
+      ]
+    },
+    {
+      "path": "scripts/repo_mapper.py",
+      "language": "python",
+      "lines": 295,
+      "symbols": [
+        {
+          "name": "extract_python",
+          "kind": "function",
+          "start_line": 59,
+          "end_line": 101,
+          "anchor": "scripts/repo_mapper.py:extract_python:59-101"
+        },
+        {
+          "name": "extract_regex_lang",
+          "kind": "function",
+          "start_line": 104,
+          "end_line": 139,
+          "anchor": "scripts/repo_mapper.py:extract_regex_lang:104-139"
+        },
+        {
+          "name": "resolve_internal_edge",
+          "kind": "function",
+          "start_line": 142,
+          "end_line": 157,
+          "anchor": "scripts/repo_mapper.py:resolve_internal_edge:142-157"
+        },
+        {
+          "name": "map_repo",
+          "kind": "function",
+          "start_line": 160,
+          "end_line": 236,
+          "anchor": "scripts/repo_mapper.py:map_repo:160-236"
+        },
+        {
+          "name": "self_test",
+          "kind": "function",
+          "start_line": 239,
+          "end_line": 265,
+          "anchor": "scripts/repo_mapper.py:self_test:239-265"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "start_line": 268,
+          "end_line": 291,
+          "anchor": "scripts/repo_mapper.py:main:268-291"
+        }
+      ],
+      "imports": [
+        "__future__",
+        "argparse",
+        "ast",
+        "collections",
+        "json",
+        "os",
+        "pathlib",
+        "re",
+        "sys",
+        "tempfile"
+      ]
+    },
+    {
+      "path": "scripts/ssml_export.py",
+      "language": "python",
+      "lines": 194,
+      "symbols": [
+        {
+          "name": "_clamp_break_ms",
+          "kind": "function",
+          "start_line": 42,
+          "end_line": 45,
+          "anchor": "scripts/ssml_export.py:_clamp_break_ms:42-45"
+        },
+        {
+          "name": "compile_ssml",
+          "kind": "function",
+          "start_line": 48,
+          "end_line": 112,
+          "anchor": "scripts/ssml_export.py:compile_ssml:48-112"
+        },
+        {
+          "name": "run_local_tts",
+          "kind": "function",
+          "start_line": 115,
+          "end_line": 128,
+          "anchor": "scripts/ssml_export.py:run_local_tts:115-128"
+        },
+        {
+          "name": "self_test",
+          "kind": "function",
+          "start_line": 131,
+          "end_line": 144,
+          "anchor": "scripts/ssml_export.py:self_test:131-144"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "start_line": 147,
+          "end_line": 190,
+          "anchor": "scripts/ssml_export.py:main:147-190"
+        }
+      ],
+      "imports": [
+        "__future__",
+        "argparse",
+        "html",
+        "json",
+        "pathlib",
+        "re",
+        "shutil",
+        "subprocess",
+        "sys",
+        "xml.etree"
+      ]
+    },
+    {
+      "path": "scripts/verify_citations.py",
+      "language": "python",
+      "lines": 307,
+      "symbols": [
+        {
+          "name": "verify_citations",
+          "kind": "function",
+          "start_line": 28,
+          "end_line": 73,
+          "anchor": "scripts/verify_citations.py:verify_citations:28-73"
+        },
+        {
+          "name": "_term_affirmatively_present",
+          "kind": "function",
+          "start_line": 76,
+          "end_line": 85,
+          "anchor": "scripts/verify_citations.py:_term_affirmatively_present:76-85"
+        },
+        {
+          "name": "deterministic_cook_precheck",
+          "kind": "function",
+          "start_line": 88,
+          "end_line": 117,
+          "anchor": "scripts/verify_citations.py:deterministic_cook_precheck:88-117"
+        },
+        {
+          "name": "run_feynman_eval",
+          "kind": "function",
+          "start_line": 187,
+          "end_line": 229,
+          "anchor": "scripts/verify_citations.py:run_feynman_eval:187-229"
+        },
+        {
+          "name": "self_test",
+          "kind": "function",
+          "start_line": 232,
+          "end_line": 260,
+          "anchor": "scripts/verify_citations.py:self_test:232-260"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "start_line": 263,
+          "end_line": 303,
+          "anchor": "scripts/verify_citations.py:main:263-303"
+        }
+      ],
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "pathlib",
+        "re",
+        "sys",
+        "typing"
+      ]
+    },
+    {
+      "path": "scripts/vo_pauses.py",
+      "language": "python",
+      "lines": 64,
+      "symbols": [
+        {
+          "name": "parse_silences",
+          "kind": "function",
+          "start_line": 11,
+          "end_line": 19,
+          "anchor": "scripts/vo_pauses.py:parse_silences:11-19"
+        },
+        {
+          "name": "analyze_audio",
+          "kind": "function",
+          "start_line": 22,
+          "end_line": 35,
+          "anchor": "scripts/vo_pauses.py:analyze_audio:22-35"
+        },
+        {
+          "name": "self_test",
+          "kind": "function",
+          "start_line": 38,
+          "end_line": 42,
+          "anchor": "scripts/vo_pauses.py:self_test:38-42"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "start_line": 45,
+          "end_line": 60,
+          "anchor": "scripts/vo_pauses.py:main:45-60"
+        }
+      ],
+      "imports": [
+        "argparse",
+        "json",
+        "re",
+        "subprocess",
+        "sys"
+      ]
+    },
+    {
+      "path": "tests/test_larpmax.py",
+      "language": "python",
+      "lines": 87,
+      "symbols": [
+        {
+          "name": "run_cmd",
+          "kind": "function",
+          "start_line": 13,
+          "end_line": 20,
+          "anchor": "tests/test_larpmax.py:run_cmd:13-20"
+        },
+        {
+          "name": "TestLarpmaxSeams",
+          "kind": "class",
+          "start_line": 23,
+          "end_line": 83,
+          "anchor": "tests/test_larpmax.py:TestLarpmaxSeams:23-83"
+        },
+        {
+          "name": "TestLarpmaxSeams.test_builtin_self_tests",
+          "kind": "method",
+          "start_line": 24,
+          "end_line": 39,
+          "anchor": "tests/test_larpmax.py:TestLarpmaxSeams.test_builtin_self_tests:24-39"
+        },
+        {
+          "name": "TestLarpmaxSeams.test_template_and_demo_pass_deslop",
+          "kind": "method",
+          "start_line": 41,
+          "end_line": 48,
+          "anchor": "tests/test_larpmax.py:TestLarpmaxSeams.test_template_and_demo_pass_deslop:41-48"
+        },
+        {
+          "name": "TestLarpmaxSeams.test_repo_mapper_on_self_and_citation_check",
+          "kind": "method",
+          "start_line": 50,
+          "end_line": 70,
+          "anchor": "tests/test_larpmax.py:TestLarpmaxSeams.test_repo_mapper_on_self_and_citation_check:50-70"
+        },
+        {
+          "name": "TestLarpmaxSeams.test_no_em_or_en_dashes_in_docs",
+          "kind": "method",
+          "start_line": 72,
+          "end_line": 83,
+          "anchor": "tests/test_larpmax.py:TestLarpmaxSeams.test_no_em_or_en_dashes_in_docs:72-83"
+        }
+      ],
+      "imports": [
+        "json",
+        "pathlib",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "unittest"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "scripts/larpmax.py",
+      "to": "scripts/verify_citations.py",
+      "import": "verify_citations"
+    }
+  ]
+}

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" data-style="obsidian">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyBuddy RAG v2: Zero-Cost Retrieval Pipeline (Motion Craft)</title>
+<style>
+  :root, :root[data-style="obsidian"] {
+    --bg: #07090F; --surface: #0D1320; --surface-2: #151E30;
+    --ink: #F8FAFC; --muted: #8B9BB4; --accent: #00E5FF;
+    --accent-soft: rgba(0, 229, 255, 0.14); --border: rgba(148, 163, 184, 0.22);
+    --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  :root[data-style="paper"] {
+    --bg: #F7F6F3; --surface: #FFFFFF; --surface-2: #EFECE6;
+    --ink: #1A1A1A; --muted: #5C5C57; --accent: #D9480F;
+    --accent-soft: rgba(217, 72, 15, 0.10); --border: rgba(26, 26, 26, 0.22);
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  :root[data-style="chalk"] {
+    --bg: #1A2B24; --surface: #21352D; --surface-2: #15231D;
+    --ink: #F3F4F6; --muted: #9CAFA6; --accent: #FDE68A;
+    --accent-soft: rgba(253, 230, 138, 0.14); --border: rgba(243, 244, 246, 0.22);
+    --font-sans: "STIX Two Text", "Lora", Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+    width: 100vw; height: 100vh; overflow: hidden; display: flex; flex-direction: column;
+  }
+  .stage {
+    flex: 1; display: grid; grid-template-rows: auto 1fr auto;
+    padding: 36px 56px 28px; gap: 22px; max-width: 1920px; width: 100%; margin: 0 auto;
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid var(--border); padding-bottom: 12px;
+  }
+  .module-title { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+  .focus-pill {
+    font-family: var(--font-mono); font-size: 20px; color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .main-grid {
+    display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 36px; align-items: center; min-height: 0;
+  }
+  .diagram-wrap {
+    height: 100%; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  svg.flow-svg { width: 100%; height: auto; max-height: 470px; display: block; overflow: visible; }
+  .node-box { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
+  .node-group.active .node-box { stroke: var(--accent); stroke-width: 3.5; fill: var(--accent-soft); }
+  .node-title { fill: var(--ink); font-family: var(--font-sans); font-size: 21px; font-weight: 700; }
+  .node-sub { fill: var(--muted); font-family: var(--font-mono); font-size: 14px; }
+  .edge-base { stroke: var(--border); stroke-width: 2; fill: none; opacity: 0.35; }
+  .edge-active { stroke: var(--accent); stroke-width: 3.5; fill: none; }
+  .packet-dot { fill: var(--accent); }
+
+  /* De-slopped Code Lens: hairline frame, kinetic line stagger + focal rail */
+  .code-col { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+  .code-anchor { font-family: var(--font-mono); font-size: 17px; color: var(--accent); }
+  .code-lens {
+    font-family: var(--font-mono); font-size: 17px; line-height: 1.6;
+    background: var(--surface); border-left: 2px solid var(--border); padding: 14px 0;
+  }
+  .code-line {
+    display: flex; padding: 3px 16px; border-left: 4px solid transparent;
+    color: var(--muted); white-space: pre; will-change: transform, opacity;
+  }
+  .code-line.highlight {
+    background: var(--accent-soft); border-left-color: var(--accent);
+    color: var(--ink); font-weight: 600;
+  }
+  .ln { width: 44px; flex-shrink: 0; color: var(--muted); }
+  .callout {
+    font-size: 22px; font-weight: 600; color: var(--ink); line-height: 1.38;
+    padding-left: 14px; border-left: 3px solid var(--accent);
+  }
+
+  /* Timed transcript-synced auto-caption bar (clean, zero box-shadow bloat) */
+  .caption-zone {
+    min-height: 62px; display: flex; align-items: center; justify-content: center;
+    border-top: 1px solid var(--border); padding-top: 14px;
+  }
+  .caption-text {
+    font-size: 26px; font-weight: 600; color: var(--ink); text-align: center;
+    letter-spacing: -0.01em; will-change: transform, opacity;
+  }
+  .caption-text .hi { color: var(--accent); }
+
+  .controls {
+    display: flex; align-items: center; gap: 12px; padding: 10px 56px;
+    background: var(--surface); border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 14px;
+  }
+  body.render-mode .controls { display: none; }
+  .controls button, .controls select {
+    background: transparent; color: var(--ink); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 12px; font-family: var(--font-mono); font-size: 14px; cursor: pointer;
+  }
+  .controls input[type="range"] { flex: 1; accent-color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="header">
+      <div class="module-title" id="modTitle">Module Explainer</div>
+      <div class="focus-pill" id="focusLabel">PDF Extract</div>
+    </div>
+
+    <div class="main-grid">
+      <div class="diagram-wrap">
+        <svg class="flow-svg" id="flowSvg" viewBox="0 0 820 430" role="img" aria-label="Architecture flow">
+          <g id="camGroup"></g>
+        </svg>
+      </div>
+
+      <div class="code-col">
+        <div class="code-anchor" id="codeAnchor"></div>
+        <div class="code-lens" id="codeLens"></div>
+        <div class="callout" id="calloutText"></div>
+      </div>
+    </div>
+
+    <div class="caption-zone">
+      <div class="caption-text" id="captionText"></div>
+    </div>
+  </div>
+
+  <div class="controls" aria-label="Player controls">
+    <button id="playBtn" type="button">Play</button>
+    <input id="scrubber" type="range" min="0" max="83.5" step="0.05" value="0" aria-label="Timeline">
+    <span id="timeLabel">0.0s</span>
+    <select id="styleSelect" aria-label="Style">
+      <option value="obsidian">Obsidian</option>
+      <option value="paper">Paper</option>
+      <option value="chalk">Chalk</option>
+    </select>
+  </div>
+
+<script>
+const easeOutExpo = (x) => (x >= 1 ? 1 : x <= 0 ? 0 : 1 - Math.pow(2, -10 * x));
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+
+const MODULE_DATA = {
+  title: "StudyBuddy Zero-Cost RAG Pipeline",
+  nodes: [
+    { id: "pdf", x: 30, y: 45, w: 220, h: 112, title: "PDF Extract", sub: "extract_pdf.py" },
+    { id: "ml", x: 300, y: 45, w: 220, h: 112, title: "ML Worker", sub: "ml_worker.py" },
+    { id: "ret", x: 570, y: 45, w: 220, h: 112, title: "Hybrid Search", sub: "retrievalEngine.ts" },
+    { id: "ver", x: 435, y: 260, w: 230, h: 112, title: "Claim Audit", sub: "prompt.ts" },
+    { id: "sse", x: 145, y: 260, w: 230, h: 112, title: "SSE Stream", sub: "sse.ts" }
+  ],
+  edges: [
+    { id: "e1", from: "pdf", to: "ml" },
+    { id: "e2", from: "ml", to: "ret" },
+    { id: "e3", from: "ret", to: "ver" },
+    { id: "e4", from: "ver", to: "sse" }
+  ],
+  beats: [
+    {
+      start: 0.0, end: 19.2, focus: "PDF Extract", activeNode: "pdf", activeEdge: null,
+      anchor: "scripts/extract_pdf.py:extract_pages:123-152", highlightLine: 134,
+      code: [
+        [125, "with pdfplumber.open(pdf_path) as pdf:"],
+        [127, "  raw_text = (page.extract_text() or '').strip()"],
+        [130, "  if layout_aware and raw_text:"],
+        [131, "    tables = page.extract_tables() or []"],
+        [134, "    md = _format_table_markdown(tbl)"]
+      ],
+      callout: "Strips null bytes and turns PDF tables into Markdown.",
+      captions: [
+        { s: 0.0, e: 4.5, text: "Welcome to StudyBuddy RAG.", hi: "StudyBuddy RAG" },
+        { s: 4.5, e: 9.0, text: "Five local stages, zero paid vector DBs.", hi: "zero paid vector DBs" },
+        { s: 9.0, e: 14.0, text: "extract_pages opens PDFs via pdfplumber.", hi: "extract_pages" },
+        { s: 14.0, e: 19.2, text: "Tables convert cleanly into Markdown.", hi: "Markdown" }
+      ]
+    },
+    {
+      start: 19.2, end: 35.8, focus: "ML Worker", activeNode: "ml", activeEdge: "e1",
+      anchor: "scripts/ml_worker.py:handle_embed:104-117", highlightLine: 111,
+      code: [
+        [107, "kind = req.get('kind') or 'passage'"],
+        [110, "model = get_embedder(model_name)"],
+        [111, "prefixed = apply_e5_prefix(texts, model_name, kind)"],
+        [112, "vecs = model.encode(prefixed, normalize_embeddings=True)"],
+        [114, "return {'vectors': vecs.tolist(), 'dim': dim}"]
+      ],
+      callout: "E5 query/passage prefixes protect multilingual recall.",
+      captions: [
+        { s: 19.2, e: 25.0, text: "Local Python ML worker embeds every chunk.", hi: "ML worker" },
+        { s: 25.0, e: 30.8, text: "Line 111 adds E5 query or passage prefixes.", hi: "E5 query or passage" },
+        { s: 30.8, e: 35.8, text: "Skipping that prefix silently tanks recall.", hi: "tanks recall" }
+      ]
+    },
+    {
+      start: 35.8, end: 53.3, focus: "Hybrid Search", activeNode: "ret", activeEdge: "e2",
+      anchor: "server/retrievalEngine.ts:runHybridRetrieval:131", highlightLine: 140,
+      code: [
+        [138, "const mode = opts.mode ?? 'full';"],
+        [140, "const useBm25 = !vectorOnly && opts.useBm25 !== false;"],
+        [141, "const useRerank = !vectorOnly && opts.useRerank !== false;"],
+        [142, "const useMaxSim = !vectorOnly && Boolean(opts.useMaxSim);"],
+        [143, "const useRewrite = !vectorOnly && opts.useQueryRewrite;"]
+      ],
+      callout: "Fuses BM25, vectors, reranking, and GlassBox timings.",
+      captions: [
+        { s: 35.8, e: 40.6, text: "runHybridRetrieval orchestrates the search.", hi: "runHybridRetrieval" },
+        { s: 40.6, e: 47.4, text: "Combines BM25, rewrite, rerank, and MaxSim.", hi: "BM25, rewrite, rerank" },
+        { s: 47.4, e: 53.3, text: "Logs every stage timing for GlassBoxTrace.", hi: "GlassBoxTrace" }
+      ]
+    },
+    {
+      start: 53.3, end: 67.7, focus: "Claim Audit", activeNode: "ver", activeEdge: "e3",
+      anchor: "server/prompt.ts:verifyAnswerClaims:133", highlightLine: 141,
+      code: [
+        [133, "export function verifyAnswerClaims(reply, chunks) {"],
+        [140, "  if (/not in your documents|ไม่พบข้อมูลในเอกสาร/i.test(cleaned)"],
+        [142, "      && !/\\[\\d+\\]/.test(cleaned)) {"],
+        [144, "    return { claims: [], supportRate: 1 };"],
+        [147, "  const rawParts = cleaned.split(/\\n+|(?<=[.!?])\\s+/);"]
+      ],
+      callout: "Audits claims; honors clean EN and TH abstentions.",
+      captions: [
+        { s: 53.3, e: 59.0, text: "verifyAnswerClaims audits every sentence.", hi: "verifyAnswerClaims" },
+        { s: 59.0, e: 64.2, text: "Pure EN or TH abstentions pass cleanly.", hi: "EN or TH abstentions" },
+        { s: 64.2, e: 67.7, text: "Cited claims get verified against chunks.", hi: "verified against chunks" }
+      ]
+    },
+    {
+      start: 67.7, end: 83.5, focus: "SSE Stream", activeNode: "sse", activeEdge: "e4",
+      anchor: "server/sse.ts:registerChatStream:48", highlightLine: 49,
+      code: [
+        [48, "export function registerChatStream(app: Express): void {"],
+        [49, "  app.post('/api/chat/stream', async (req, res) => {"],
+        [50, "    const ctx = await createContext({ req, res, ... });"],
+        [64, "    const parsed = streamInputSchema.safeParse(req.body);"]
+      ],
+      callout: "Streams verified tokens and trace over local SSE.",
+      captions: [
+        { s: 67.7, e: 75.5, text: "registerChatStream pushes live SSE tokens.", hi: "registerChatStream" },
+        { s: 75.5, e: 80.5, text: "Grounded in local files, zero paid DBs.", hi: "zero paid DBs" },
+        { s: 80.5, e: 83.5, text: "Close the code and run Let's Cook.", hi: "Let's Cook" }
+      ]
+    }
+  ]
+};
+
+(function initMotionPlayer(data) {
+  const params = new URLSearchParams(window.location.search);
+  const style = params.get("style");
+  if (style && ["obsidian", "paper", "chalk"].includes(style)) {
+    document.documentElement.setAttribute("data-style", style);
+  }
+  if (params.get("render") === "1" || navigator.webdriver) document.body.classList.add("render-mode");
+
+  const camGroup = document.getElementById("camGroup");
+  const nodeMap = Object.fromEntries(data.nodes.map((n) => [n.id, n]));
+  const ns = "http://www.w3.org/2000/svg";
+
+  const defs = document.createElementNS(ns, "defs");
+  defs.innerHTML = `<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/></marker>`;
+  document.getElementById("flowSvg").insertBefore(defs, camGroup);
+
+  const edgePaths = {};
+  data.edges.forEach((e) => {
+    const a = nodeMap[e.from], b = nodeMap[e.to];
+    let d;
+    if (a.y === b.y && a.x < b.x) d = `M ${a.x + a.w} ${a.y + a.h / 2} L ${b.x - 4} ${b.y + b.h / 2}`;
+    else if (a.y === b.y && a.x > b.x) d = `M ${a.x} ${a.y + a.h / 2} L ${b.x + b.w + 4} ${b.y + b.h / 2}`;
+    else {
+      const x1 = a.x + a.w / 2, y1 = a.y + a.h, x2 = b.x + b.w / 2, y2 = b.y - 4;
+      d = `M ${x1} ${y1} C ${x1} ${y1 + 55}, ${x2} ${y2 - 55}, ${x2} ${y2}`;
+    }
+    const base = document.createElementNS(ns, "path");
+    base.setAttribute("d", d); base.setAttribute("class", "edge-base");
+    camGroup.appendChild(base);
+
+    const active = document.createElementNS(ns, "path");
+    active.setAttribute("d", d); active.setAttribute("class", "edge-active");
+    active.setAttribute("marker-end", "url(#arrow)");
+    camGroup.appendChild(active);
+
+    const dot = document.createElementNS(ns, "circle");
+    dot.setAttribute("r", "5.5"); dot.setAttribute("class", "packet-dot");
+    camGroup.appendChild(dot);
+
+    edgePaths[e.id] = { active, dot, len: active.getTotalLength() || 120 };
+  });
+
+  data.nodes.forEach((n) => {
+    const g = document.createElementNS(ns, "g");
+    g.setAttribute("class", "node-group"); g.setAttribute("id", `node-${n.id}`);
+    g.innerHTML = `
+      <rect class="node-box" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10"></rect>
+      <text class="node-title" x="${n.x + n.w / 2}" y="${n.y + 46}" text-anchor="middle">${n.title}</text>
+      <text class="node-sub" x="${n.x + n.w / 2}" y="${n.y + 76}" text-anchor="middle">${n.sub}</text>
+    `;
+    camGroup.appendChild(g);
+  });
+
+  const totalDuration = data.beats[data.beats.length - 1].end;
+  const scrubber = document.getElementById("scrubber");
+  scrubber.max = String(totalDuration);
+  let lastBeatIdx = -1;
+
+  function renderAt(t) {
+    const clamped = Math.max(0, Math.min(totalDuration, Number(t) || 0));
+    let idx = data.beats.findIndex((b) => clamped >= b.start && clamped < b.end);
+    if (idx === -1) idx = data.beats.length - 1;
+    const beat = data.beats[idx];
+    const localT = clamped - beat.start;
+    const beatDur = Math.max(0.1, beat.end - beat.start);
+    const enterP = easeOutExpo(clamp01(localT / 0.85));
+
+    // Continuous subtle camera push toward active node (camera_never_static)
+    const targetNode = nodeMap[beat.activeNode];
+    const cx = targetNode.x + targetNode.w / 2;
+    const cy = targetNode.y + targetNode.h / 2;
+    const drift = (localT / beatDur) * 0.04;
+    const zoom = 1.05 + enterP * 0.08 + drift;
+    const panX = (410 - cx) * 0.22 * enterP;
+    const panY = (215 - cy) * 0.22 * enterP + Math.sin(clamped * 1.4) * 2.5;
+    camGroup.setAttribute("transform", `translate(${410 + panX}, ${215 + panY}) scale(${zoom}) translate(-410, -215)`);
+
+    // Active node emphasis + dimmed context
+    data.nodes.forEach((n) => {
+      const el = document.getElementById(`node-${n.id}`);
+      const isActive = n.id === beat.activeNode;
+      el.classList.toggle("active", isActive);
+      el.setAttribute("opacity", isActive ? "1" : "0.28");
+    });
+
+    // Traveling data packet + path draw on active edge
+    Object.entries(edgePaths).forEach(([eid, obj]) => {
+      if (eid === beat.activeEdge) {
+        const drawP = easeOutExpo(clamp01(localT / 0.9));
+        obj.active.setAttribute("opacity", "1");
+        obj.active.setAttribute("stroke-dasharray", `${obj.len}`);
+        obj.active.setAttribute("stroke-dashoffset", `${obj.len * (1 - drawP)}`);
+        const pktP = (localT * 0.55) % 1;
+        const pt = obj.active.getPointAtLength(obj.len * pktP);
+        obj.dot.setAttribute("cx", pt.x);
+        obj.dot.setAttribute("cy", pt.y);
+        obj.dot.setAttribute("opacity", "1");
+      } else {
+        obj.active.setAttribute("opacity", "0");
+        obj.dot.setAttribute("opacity", "0");
+      }
+    });
+
+    document.getElementById("focusLabel").textContent = beat.focus;
+    document.getElementById("codeAnchor").textContent = beat.anchor;
+    document.getElementById("calloutText").textContent = beat.callout;
+
+    // Rebuild code lines on beat change, animate staggered entrance deterministically
+    const lens = document.getElementById("codeLens");
+    if (idx !== lastBeatIdx) {
+      lastBeatIdx = idx;
+      lens.innerHTML = "";
+      beat.code.slice(0, 6).forEach(([ln, text]) => {
+        const row = document.createElement("div");
+        row.className = "code-line" + (ln === beat.highlightLine ? " highlight" : "");
+        row.innerHTML = `<span class="ln">${String(ln).padStart(3, " ")}</span><span></span>`;
+        row.querySelectorAll("span")[1].textContent = text;
+        lens.appendChild(row);
+      });
+    }
+    Array.from(lens.children).forEach((row, ri) => {
+      const p = easeOutExpo(clamp01((localT - ri * 0.08) / 0.45));
+      row.style.opacity = String(p);
+      row.style.transform = `translateX(${(1 - p) * 18}px)`;
+    });
+
+    // Transcript-synced timed auto-captions (clean phrase snap + 1 highlighted term)
+    const cap = beat.captions.find((c) => clamped >= c.s && clamped < c.e) || beat.captions[beat.captions.length - 1];
+    const capEl = document.getElementById("captionText");
+    const capP = easeOutExpo(clamp01((clamped - cap.s) / 0.32));
+    capEl.style.opacity = String(capP);
+    capEl.style.transform = `translateY(${(1 - capP) * 8}px)`;
+    if (cap.hi && cap.text.includes(cap.hi)) {
+      const parts = cap.text.split(cap.hi);
+      capEl.innerHTML = "";
+      capEl.appendChild(document.createTextNode(parts[0]));
+      const span = document.createElement("span");
+      span.className = "hi"; span.textContent = cap.hi;
+      capEl.appendChild(span);
+      capEl.appendChild(document.createTextNode(parts.slice(1).join(cap.hi)));
+    } else {
+      capEl.textContent = cap.text;
+    }
+
+    scrubber.value = String(clamped);
+    document.getElementById("timeLabel").textContent = `${clamped.toFixed(1)}s`;
+  }
+
+  let currentTime = 0, playing = false, lastFrame = 0;
+  function tick(now) {
+    if (!playing) return;
+    currentTime += (now - lastFrame) / 1000;
+    lastFrame = now;
+    if (currentTime >= totalDuration) { currentTime = totalDuration; playing = false; document.getElementById("playBtn").textContent = "Play"; }
+    renderAt(currentTime);
+    if (playing) requestAnimationFrame(tick);
+  }
+  document.getElementById("playBtn").addEventListener("click", () => {
+    playing = !playing;
+    if (playing && currentTime >= totalDuration) currentTime = 0;
+    document.getElementById("playBtn").textContent = playing ? "Pause" : "Play";
+    if (playing) { lastFrame = performance.now(); requestAnimationFrame(tick); }
+  });
+  scrubber.addEventListener("input", (e) => { currentTime = Number(e.target.value); renderAt(currentTime); });
+  const styleSelect = document.getElementById("styleSelect");
+  styleSelect.value = document.documentElement.getAttribute("data-style") || "obsidian";
+  styleSelect.addEventListener("change", (e) => document.documentElement.setAttribute("data-style", e.target.value));
+
+  window.__MOTION = {
+    duration: totalDuration,
+    seek(t) { document.body.classList.add("render-mode"); currentTime = Number(t) || 0; renderAt(currentTime); }
+  };
+  renderAt(0);
+})(MODULE_DATA);
+</script>
+</body>
+</html>

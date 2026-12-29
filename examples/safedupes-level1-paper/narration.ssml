@@ -1,0 +1,37 @@
+<speak>
+  [BEAT 1: Deep-Module Boundary | 0:00-0:58]
+Welcome to SafeDupes Level One: Foundation and Core Contracts. SafeDupes is split into three Rust crates: safedupes-core, safedupes-cli, and safedupes-app. Neither the <sub alias="C L I">CLI</sub> nor the desktop GUI ever touches disk directly; both consume only the public types re-exported by lib.rs. [pause 600ms]
+  <break time="800ms"/>
+  [BEAT 2: HashAlgorithm &amp; 1 MiB Buffer | 0:58-1:52]
+In config.rs, HashAlgorithm defaults to BLAKE3 for multi-core SIMD throughput while keeping SHA-256 for manifest compatibility. DEFAULT_CHUNK_SIZE locks every streaming read to 1 MiB so a 50 GB video uses the same RAM footprint as a text file. [pause 600ms]
+  <break time="800ms"/>
+  [BEAT 3: Excludes &amp; Protected Paths | 1:52-2:46]
+DEFAULT_EXCLUDES prunes OS junk like Thumbs.db, .DS_Store, and @* NAS directories early. PROTECTED_PATHS hard-blocks critical Unix and Windows system roots (/etc, /usr, /var/lib, C:\Windows) so cleanup rules can never touch them. [pause 600ms]
+  <break time="800ms"/>
+  [BEAT 4: Safe Defaults &amp; data_dir | 2:46-3:49]
+Config::default sets follow_symlinks to false to prevent directory loops and caps perceptual image decoding at 32 MiB. Config::data_dir checks SAFEDUPES_HOME first, letting tests isolate quarantine and manifests with one environment variable. [pause 800ms]
+  <break time="800ms"/>
+  [BEAT 5: FileRecord &amp; Inode Identity | 3:49-4:52]
+In models.rs, struct field names are the public <sub alias="C L I">CLI</sub> --json contract. FileRecord records dev, inode, and is_hardlink from lstat so two hardlinks sharing one physical disk block are never counted as reclaimable duplicate bytes. [pause 600ms]
+  <break time="800ms"/>
+  [BEAT 6: PerceptualFingerprint (24 Bytes) | 4:52-5:52]
+PerceptualFingerprint is a 24-byte Copy struct holding three 64-bit hashes: ahash (8x8 mean), dhash (9x8 horizontal gradient), and phash (32x32 DCT), compared with fast XOR plus popcount Hamming distance. [pause 600ms]
+  <break time="800ms"/>
+  [BEAT 7: DuplicateGroup &amp; Explainable Keepers | 5:52-6:50]
+DuplicateGroup embeds keeper_index, a human-readable keeper_reason, and exact reclaimable_bytes summing only non-keeper copies, baking explainability straight into the data model. [pause 600ms]
+  <break time="800ms"/>
+  [BEAT 8: Actions &amp; Reclamation Models | 6:50-7:47]
+ScanSummary, QuarantineAction, RestoreAction, Finding, FindingKind, and CleanCandidate give every reclamation suite and reversible move a clean, serializable contract. [pause 800ms]
+  <break time="800ms"/>
+  [BEAT 9: CoreError Hierarchy | 7:47-8:50]
+In errors.rs, CoreError derives thiserror::Error across ten typed variants. Every variant carries its exact subject path or message so callers surface actionable diagnostics instead of bare error codes. [pause 600ms]
+  <break time="800ms"/>
+  [BEAT 10: TOCTOU FileChanged Guard | 8:50-9:56]
+CoreError::FileChanged blocks time-of-check to time-of-use races when a file is edited between scan time and quarantine move, while CoreError::Guardrail fires whenever a cleaner rule touches a protected path. [pause 600ms]
+  <break time="800ms"/>
+  [BEAT 11: Lock-Free Progress Atomics | 9:56-11:04]
+In scanner.rs, Progress uses AtomicU64 counters and an AtomicBool cancelled flag read with Ordering::Relaxed so Rayon hashing stays lock-free while the desktop UI polls live counts. [pause 600ms]
+  <break time="800ms"/>
+  [BEAT 12: Snapshot, Globs &amp; Synthesis | 11:04-12:10]
+Progress::snapshot returns a plain serializable ProgressSnapshot for the UI, and glob_match prunes excluded folders with zero extra crate dependencies. Open study-lab.html next to test your recall before Level Two. [pause 600ms]
+</speak>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" data-style="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>larpmax Study Lab: 3D FSRS Flashcards &amp; One-Shot Quiz</title>
+<style>
+  :root, :root[data-style="obsidian"] {
+    --bg: #07090F; --surface: #0F1522; --surface-2: #161F30;
+    --ink: #F8FAFC; --muted: #8B9BB4; --accent: #00E5FF;
+    --accent-soft: rgba(0, 229, 255, 0.12); --border: rgba(148, 163, 184, 0.18);
+    --ok: #22C55E; --warn: #F59E0B; --bad: #F43F5E;
+    --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  :root[data-style="paper"] {
+    --bg: #F7F6F3; --surface: #FFFFFF; --surface-2: #EFECE6;
+    --ink: #1A1A1A; --muted: #5C5C57; --accent: #D9480F;
+    --accent-soft: rgba(217, 72, 15, 0.09); --border: rgba(26, 26, 26, 0.18);
+    --ok: #15803D; --warn: #B45309; --bad: #B91C1C;
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  :root[data-style="chalk"] {
+    --bg: #1A2B24; --surface: #21352D; --surface-2: #15231D;
+    --ink: #F3F4F6; --muted: #9CAFA6; --accent: #FDE68A;
+    --accent-soft: rgba(253, 230, 138, 0.12); --border: rgba(243, 244, 246, 0.18);
+    --ok: #86EFAC; --warn: #FCD34D; --bad: #FCA5A5;
+    --font-sans: "STIX Two Text", "Lora", Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+    min-height: 100vh; padding: 36px 24px 72px; line-height: 1.55;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px;
+  }
+  .eyebrow { font-family: var(--font-mono); color: var(--accent); font-size: 13px; letter-spacing: 0.06em; }
+  h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
+  .toolbar { display: flex; gap: 10px; align-items: center; }
+  .tabs { display: flex; gap: 6px; }
+  button, select {
+    background: transparent; color: var(--ink); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 14px; font-family: var(--font-mono); font-size: 13px;
+    cursor: pointer; transition: transform 180ms var(--ease), border-color 180ms var(--ease), background 180ms var(--ease);
+  }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:active:not(:disabled) { transform: scale(0.97); }
+  button.active, button.primary {
+    border-color: var(--accent); background: var(--accent-soft); font-weight: 600;
+  }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .panel { display: none; flex-direction: column; gap: 20px; }
+  .panel.active { display: flex; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .anchor { font-family: var(--font-mono); font-size: 12px; color: var(--accent); word-break: break-all; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+
+  /* Real 3D Physical Card Flip */
+  .flip-stage {
+    perspective: 1400px; width: 100%; min-height: 290px; cursor: pointer; outline: none;
+  }
+  .flip-card {
+    position: relative; width: 100%; min-height: 290px;
+    transform-style: preserve-3d;
+    transition: transform 560ms var(--ease), opacity 220ms var(--ease);
+  }
+  .flip-card.is-flipped { transform: rotateY(180deg); }
+  .flip-card.swipe-out { transform: translateX(-44px) rotateZ(-1.5deg); opacity: 0; }
+  .flip-card.swipe-in { transform: translateX(36px); opacity: 0; transition: none; }
+  .card-face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 32px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .card-face.back {
+    transform: rotateY(180deg); background: var(--surface-2); border-color: var(--accent);
+  }
+  .face-hint { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .card-q { font-size: 23px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; }
+  .card-a { font-size: 19px; color: var(--ink); line-height: 1.55; }
+
+  .rate-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .rate-btn { padding: 11px 10px; text-align: center; }
+  .rate-btn.again:hover { border-color: var(--bad); background: rgba(244, 63, 94, 0.12); }
+  .rate-btn.hard:hover { border-color: var(--warn); background: rgba(245, 158, 11, 0.12); }
+  .rate-btn.good:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .rate-btn.easy:hover { border-color: var(--ok); background: rgba(34, 197, 94, 0.12); }
+
+  /* De-slopped Quiz */
+  .q-block {
+    padding: 20px 0; border-bottom: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .q-block:last-child { border-bottom: none; }
+  .q-kind { font-family: var(--font-mono); font-size: 12px; color: var(--accent); text-transform: uppercase; }
+  .q-prompt { font-size: 18px; font-weight: 600; }
+  .opt-list { display: flex; flex-direction: column; gap: 8px; }
+  .opt-label {
+    display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    cursor: pointer; transition: transform 160ms var(--ease), border-color 160ms var(--ease), background 160ms var(--ease);
+  }
+  .opt-label:hover { border-color: var(--accent); transform: translateX(3px); }
+  .opt-label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .q-block.correct .opt-label:has(input:checked) { border-color: var(--ok); background: rgba(34, 197, 94, 0.12); }
+  .q-block.wrong .opt-label:has(input:checked) { border-color: var(--bad); background: rgba(244, 63, 94, 0.12); }
+  .explain { font-size: 14px; color: var(--muted); padding-left: 12px; border-left: 2px solid var(--accent); }
+
+  .rsi-head {
+    padding: 20px; border: 1.5px solid var(--accent); border-radius: 10px;
+    background: var(--surface); display: flex; flex-direction: column; gap: 12px;
+  }
+  pre.telemetry-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px; font-family: var(--font-mono); font-size: 13px; overflow-x: auto; color: var(--ink);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow" id="repoTag">LARPMAX STUDY LAB</div>
+      <h1 id="modTitle">Module Study Lab</h1>
+    </div>
+    <div class="toolbar">
+      <div class="tabs">
+        <button id="tabCards" class="active" type="button">Flashcards</button>
+        <button id="tabQuiz" type="button">One-Shot Quiz</button>
+        <button id="tabRsi" type="button">RSI Export</button>
+      </div>
+      <select id="styleSelect" aria-label="Visual style">
+        <option value="obsidian">Obsidian</option>
+        <option value="paper">Paper</option>
+        <option value="chalk">Chalk</option>
+      </select>
+    </div>
+  </header>
+
+  <section id="panelCards" class="panel active">
+    <div class="row">
+      <span class="muted" id="cardStatus">Click card or press Space to flip</span>
+      <span class="muted">Keys: Space = flip, 1-4 = rate FSRS</span>
+    </div>
+    <div id="flipStage" class="flip-stage" tabindex="0" role="button" aria-label="Flip 3D flashcard">
+      <div id="flipCard" class="flip-card">
+        <div class="card-face front">
+          <div class="anchor" id="cardAnchorFront"></div>
+          <div class="card-q" id="cardFront"></div>
+          <div class="face-hint">FRONT · CLICK OR SPACE TO FLIP</div>
+        </div>
+        <div class="card-face back">
+          <div class="anchor" id="cardAnchorBack"></div>
+          <div class="card-a" id="cardBack"></div>
+          <div class="face-hint">ANSWER · RATE YOUR RECALL BELOW</div>
+        </div>
+      </div>
+    </div>
+    <div class="rate-row">
+      <button class="rate-btn again" data-rating="again" type="button">1 · Again</button>
+      <button class="rate-btn hard" data-rating="hard" type="button">2 · Hard</button>
+      <button class="rate-btn good" data-rating="good" type="button">3 · Good</button>
+      <button class="rate-btn easy" data-rating="easy" type="button">4 · Easy</button>
+    </div>
+  </section>
+
+  <section id="panelQuiz" class="panel">
+    <div class="row">
+      <span class="muted">One-shot Block Model check. Locks on submit for honest RSI telemetry.</span>
+      <span class="eyebrow" id="quizStatus">UNLOCKED</span>
+    </div>
+    <div id="quizList"></div>
+    <div class="row" style="justify-content:flex-start;gap:14px">
+      <button id="submitQuizBtn" class="primary" type="button">Lock &amp; Submit Quiz</button>
+      <span class="muted" id="quizMsg"></span>
+    </div>
+  </section>
+
+  <section id="panelRsi" class="panel">
+    <div class="rsi-head">
+      <div class="eyebrow">AGENT-READABLE RSI TELEMETRY</div>
+      <div id="rsiHeadline" style="font-size:21px;font-weight:700">Finish the flashcards and quiz to lock your RSI payload.</div>
+      <div class="muted">Paste back to your agent or run <code>python3 scripts/larpmax.py ingest study_result.json</code>.</div>
+      <div class="row" style="justify-content:flex-start">
+        <button id="copyRsiBtn" class="primary" type="button">Copy RSI JSON</button>
+        <button id="dlRsiBtn" type="button">Download study_result.json</button>
+        <span class="muted" id="copyStatus"></span>
+      </div>
+    </div>
+    <pre class="telemetry-box" id="rsiJson"></pre>
+  </section>
+</div>
+
+<script>
+const STUDY_DATA = {
+  "repo": "safedupes-main",
+  "module_id": "mod-01-safedupes-foundation-paper",
+  "title": "SafeDupes Level 1 (Paper): Foundation & Contracts",
+  "cards": [
+    {
+      "id": "sd-p1",
+      "anchor": "crates/safedupes-core/src/config.rs:HashAlgorithm:9",
+      "front": "Why does SafeDupes default to BLAKE3 for grouping while keeping SHA-256 available?",
+      "back": "BLAKE3 saturates multi-core CPUs with SIMD speed for scanning, while SHA-256 provides manifest compatibility and cross-tool verification."
+    },
+    {
+      "id": "sd-p2",
+      "anchor": "crates/safedupes-core/src/config.rs:data_dir:108",
+      "front": "How do tests isolate quarantine and manifest paths without touching your real home directory?",
+      "back": "Config::data_dir() checks $SAFEDUPES_HOME first before falling back to $HOME/.safedupes or %USERPROFILE%\.safedupes."
+    },
+    {
+      "id": "sd-p3",
+      "anchor": "crates/safedupes-core/src/models.rs:FileRecord:10",
+      "front": "Why must FileRecord track dev, inode, and is_hardlink from lstat?",
+      "back": "Hardlinks share one physical data block on disk; deleting one frees zero bytes until the last link is gone, so counting them as duplicates inflates reclaimable_bytes."
+    },
+    {
+      "id": "sd-p4",
+      "anchor": "crates/safedupes-core/src/models.rs:PerceptualFingerprint:48",
+      "front": "What three 64-bit hashes live inside PerceptualFingerprint and how are they compared?",
+      "back": "ahash (8x8 mean), dhash (9x8 horizontal gradient), and phash (32x32 DCT); all three fit in 24 bytes and compare via fast XOR + popcount Hamming distance."
+    },
+    {
+      "id": "sd-p5",
+      "anchor": "crates/safedupes-core/src/errors.rs:CoreError:9",
+      "front": "What race condition does CoreError::FileChanged prevent before quarantine?",
+      "back": "A TOCTOU race where a file is edited between scan time and quarantine move; SafeDupes re-checks size and mtime and aborts with FileChanged."
+    },
+    {
+      "id": "sd-p6",
+      "anchor": "crates/safedupes-core/src/scanner.rs:Progress:26",
+      "front": "Why is Ordering::Relaxed safe for Progress counters and the cancelled flag?",
+      "back": "Progress metrics and cancel polling only need eventual cross-thread visibility and do not guard synchronized shared memory, avoiding cache-coherency stalls."
+    }
+  ],
+  "quiz": [
+    {
+      "id": "sd-pq1",
+      "kind": "Atom / Memory",
+      "anchor": "crates/safedupes-core/src/config.rs:Config:56",
+      "prompt": "Why is DEFAULT_CHUNK_SIZE fixed at 1 MiB (1024 * 1024) in config.rs?",
+      "options": [
+        "BLAKE3 cannot hash buffers larger than 1 MiB",
+        "Streaming 1 MiB chunks keeps RAM constant whether hashing a 1 KB note or a 50 GB video",
+        "WalkDir only yields 1 MiB slices",
+        "Windows limits file reads to 1 MiB"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fixed 1 MiB streaming reads bound memory usage per worker regardless of file size."
+    },
+    {
+      "id": "sd-pq2",
+      "kind": "Block / Contract",
+      "anchor": "crates/safedupes-core/src/models.rs:DuplicateGroup:68",
+      "prompt": "Why is renaming keeper_reason on DuplicateGroup a breaking change?",
+      "options": [
+        "It breaks Rust's borrow checker",
+        "models.rs structs serialize directly for CLI --json output, making field names part of the public API",
+        "Serde requires all fields to end in _reason",
+        "It invalidates BLAKE3 digests"
+      ],
+      "correctIndex": 1,
+      "explanation": "CLI --json mode serializes models.rs directly, so field names are a stable external contract."
+    },
+    {
+      "id": "sd-pq3",
+      "kind": "Block / Identity",
+      "anchor": "crates/safedupes-core/src/models.rs:FileRecord:10",
+      "prompt": "Two 500 MB paths share the same (dev, inode) pair. How many bytes are reclaimable by deleting one link?",
+      "options": [
+        "500 MB",
+        "1000 MB",
+        "0 bytes until the final hardlink is removed",
+        "1 MiB"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hardlinks point to the same underlying inode; removing one directory entry frees zero disk blocks."
+    },
+    {
+      "id": "sd-pq4",
+      "kind": "Relation / Safety",
+      "anchor": "crates/safedupes-core/src/errors.rs:CoreError:9",
+      "prompt": "Which CoreError variant fires if a cleaner rule matches a file inside /etc or C:\Windows?",
+      "options": [
+        "CoreError::FileMissing",
+        "CoreError::Guardrail",
+        "CoreError::Hash",
+        "CoreError::Conflict"
+      ],
+      "correctIndex": 1,
+      "explanation": "PROTECTED_PATHS triggers CoreError::Guardrail so unsafe system deletions cannot succeed silently."
+    },
+    {
+      "id": "sd-pq5",
+      "kind": "Macro / Concurrency",
+      "anchor": "crates/safedupes-core/src/scanner.rs:Progress:26",
+      "prompt": "Why does Progress wrap current_root in a Mutex<String> while files_seen and bytes_seen use AtomicU64?",
+      "options": [
+        "Strings cannot be stored in an AtomicU64, and current_root updates once per root rather than per file",
+        "AtomicU64 is slower than Mutex",
+        "Rayon forbids Mutexes on integers",
+        "ProgressSnapshot cannot serialize Mutex fields"
+      ],
+      "correctIndex": 0,
+      "explanation": "Per-file counters stay lock-free with AtomicU64, while current_root changes rarely (once per scan root)."
+    }
+  ]
+};
+
+(function initStudyLab(data) {
+  const params = new URLSearchParams(window.location.search);
+  const style = params.get("style");
+  if (style && ["obsidian", "paper", "chalk"].includes(style)) {
+    document.documentElement.setAttribute("data-style", style);
+  }
+  const styleSelect = document.getElementById("styleSelect");
+  styleSelect.value = document.documentElement.getAttribute("data-style") || "obsidian";
+  styleSelect.addEventListener("change", (e) => document.documentElement.setAttribute("data-style", e.target.value));
+
+  document.getElementById("repoTag").textContent = `${data.repo.toUpperCase()} · ${data.module_id}`;
+  document.getElementById("modTitle").textContent = data.title;
+
+  const storageKey = `larpmax_study_${data.repo}_${data.module_id}`;
+  const state = JSON.parse(localStorage.getItem(storageKey) || "null") || {
+    cardRatings: {}, quizSubmitted: false, quizAnswers: {}, submittedAt: null
+  };
+  const saveState = () => localStorage.setItem(storageKey, JSON.stringify(state));
+
+  const panels = { cards: "panelCards", quiz: "panelQuiz", rsi: "panelRsi" };
+  const tabs = { cards: "tabCards", quiz: "tabQuiz", rsi: "tabRsi" };
+  let activeTab = "cards";
+  function showTab(name) {
+    activeTab = name;
+    Object.keys(panels).forEach((k) => {
+      document.getElementById(panels[k]).classList.toggle("active", k === name);
+      document.getElementById(tabs[k]).classList.toggle("active", k === name);
+    });
+    if (name === "rsi") renderRsi();
+  }
+  Object.keys(tabs).forEach((k) => document.getElementById(tabs[k]).addEventListener("click", () => showTab(k)));
+
+  let cardIdx = 0;
+  let flipped = false;
+  let animating = false;
+  const flipCard = document.getElementById("flipCard");
+
+  function syncCardDom() {
+    const c = data.cards[cardIdx];
+    const ratedCount = Object.keys(state.cardRatings).length;
+    document.getElementById("cardStatus").textContent = `Rated ${ratedCount} of ${data.cards.length} cards`;
+    document.getElementById("cardAnchorFront").textContent = c.anchor;
+    document.getElementById("cardAnchorBack").textContent = c.anchor;
+    document.getElementById("cardFront").textContent = c.front;
+    document.getElementById("cardBack").textContent = c.back;
+    flipCard.classList.toggle("is-flipped", flipped);
+  }
+
+  function toggleFlip() {
+    if (animating) return;
+    flipped = !flipped;
+    flipCard.classList.toggle("is-flipped", flipped);
+  }
+
+  function rateCurrent(rating) {
+    if (animating) return;
+    animating = true;
+    const c = data.cards[cardIdx];
+    state.cardRatings[c.id] = { rating, anchor: c.anchor };
+    saveState();
+    flipped = false;
+    flipCard.classList.remove("is-flipped");
+    flipCard.classList.add("swipe-out");
+    setTimeout(() => {
+      cardIdx = (cardIdx + 1) % data.cards.length;
+      flipCard.classList.remove("swipe-out");
+      flipCard.classList.add("swipe-in");
+      syncCardDom();
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          flipCard.classList.remove("swipe-in");
+          animating = false;
+        });
+      });
+      renderRsi();
+    }, 210);
+  }
+
+  document.getElementById("flipStage").addEventListener("click", toggleFlip);
+  document.querySelectorAll(".rate-btn").forEach((btn) => {
+    btn.addEventListener("click", () => rateCurrent(btn.dataset.rating));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (activeTab !== "cards") return;
+    if (e.code === "Space") { e.preventDefault(); toggleFlip(); }
+    const map = { Digit1: "again", Digit2: "hard", Digit3: "good", Digit4: "easy" };
+    if (map[e.code]) rateCurrent(map[e.code]);
+  });
+
+  function renderQuiz() {
+    const list = document.getElementById("quizList");
+    list.innerHTML = "";
+    document.getElementById("quizStatus").textContent = state.quizSubmitted ? "LOCKED" : "ONE-SHOT";
+    document.getElementById("submitQuizBtn").disabled = state.quizSubmitted;
+
+    data.quiz.forEach((q, qi) => {
+      const block = document.createElement("div");
+      block.className = "q-block";
+      const chosen = state.quizAnswers[q.id];
+      if (state.quizSubmitted) block.classList.add(chosen === q.correctIndex ? "correct" : "wrong");
+      block.innerHTML = `
+        <div class="row"><span class="q-kind">${q.kind}</span><span class="anchor">${q.anchor}</span></div>
+        <div class="q-prompt">${qi + 1}. ${q.prompt}</div>
+        <div class="opt-list"></div>
+      `;
+      const optList = block.querySelector(".opt-list");
+      q.options.forEach((opt, oi) => {
+        const lbl = document.createElement("label");
+        lbl.className = "opt-label";
+        const inp = document.createElement("input");
+        inp.type = "radio"; inp.name = `q_${q.id}`; inp.value = String(oi);
+        inp.checked = chosen === oi; inp.disabled = state.quizSubmitted;
+        inp.addEventListener("change", () => { state.quizAnswers[q.id] = oi; saveState(); });
+        const span = document.createElement("span");
+        span.textContent = opt;
+        lbl.appendChild(inp); lbl.appendChild(span); optList.appendChild(lbl);
+      });
+      if (state.quizSubmitted) {
+        const exp = document.createElement("div");
+        exp.className = "explain";
+        exp.textContent = (chosen === q.correctIndex ? "Correct: " : "Missed: ") + q.explanation;
+        block.appendChild(exp);
+      }
+      list.appendChild(block);
+    });
+  }
+
+  document.getElementById("submitQuizBtn").addEventListener("click", () => {
+    if (state.quizSubmitted) return;
+    if (Object.keys(state.quizAnswers).length < data.quiz.length) {
+      document.getElementById("quizMsg").textContent = "Answer all questions before locking.";
+      return;
+    }
+    state.quizSubmitted = true;
+    state.submittedAt = new Date().toISOString();
+    saveState();
+    renderQuiz(); renderRsi(); showTab("rsi");
+  });
+
+  function buildPayload() {
+    let correct = 0;
+    const missedAnchors = new Set();
+    const weakKinds = new Set();
+    data.quiz.forEach((q) => {
+      if (state.quizAnswers[q.id] === q.correctIndex) correct++;
+      else if (state.quizSubmitted) { missedAnchors.add(q.anchor); weakKinds.add(q.kind); }
+    });
+    const hardCards = [];
+    Object.values(state.cardRatings).forEach((r) => {
+      if (r.rating === "again" || r.rating === "hard") {
+        hardCards.push(r.anchor); missedAnchors.add(r.anchor);
+      }
+    });
+    const quizPct = state.quizSubmitted ? Math.round((correct / data.quiz.length) * 100) : null;
+    const tier = quizPct === null ? "Pending" : (quizPct >= 80 && hardCards.length === 0 ? "Cooked" : quizPct >= 50 ? "Simmering" : "Raw");
+    return {
+      schema: "larpmax.rsi.v1",
+      timestamp: state.submittedAt || new Date().toISOString(),
+      repo: data.repo,
+      module_id: data.module_id,
+      one_shot_locked: state.quizSubmitted,
+      quiz_score_pct: quizPct,
+      quiz_correct: state.quizSubmitted ? correct : 0,
+      quiz_total: data.quiz.length,
+      fsrs_rated_count: Object.keys(state.cardRatings).length,
+      fsrs_total: data.cards.length,
+      fsrs_weak_anchors: [...new Set(hardCards)],
+      missed_anchors: [...missedAnchors],
+      weak_axes: [...weakKinds],
+      tier_hint: tier
+    };
+  }
+
+  function renderRsi() {
+    const p = buildPayload();
+    document.getElementById("rsiJson").textContent = JSON.stringify(p, null, 2);
+    document.getElementById("rsiHeadline").textContent = p.one_shot_locked
+      ? `One-Shot Score: ${p.quiz_correct}/${p.quiz_total} (${p.quiz_score_pct}%) · Tier: ${p.tier_hint}`
+      : `Flashcards rated: ${p.fsrs_rated_count}/${p.fsrs_total} · Quiz not submitted yet`;
+    window.__LARPMAX_RSI = p;
+  }
+
+  document.getElementById("copyRsiBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(buildPayload(), null, 2));
+      document.getElementById("copyStatus").textContent = "Copied!";
+    } catch {
+      document.getElementById("copyStatus").textContent = "Select JSON below to copy.";
+    }
+  });
+  document.getElementById("dlRsiBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(buildPayload(), null, 2) + "\n"], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${data.module_id}_study_result.json`;
+    a.click();
+  });
+
+  syncCardDom(); renderQuiz(); renderRsi();
+})(STUDY_DATA);
+</script>
+</body>
+</html>

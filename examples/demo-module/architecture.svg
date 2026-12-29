@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#07090F"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00E5FF"/>
+    </marker>
+  </defs>
+
+  <text x="80" y="90" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">LARPMAX DEMO MODULE</text>
+  <text x="80" y="138" fill="#F8FAFC" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="42" font-weight="700">Deterministic Grounding to Verified Mastery</text>
+  <line x1="80" y1="168" x2="1520" y2="168" stroke="#243047" stroke-width="2"/>
+
+  <!-- Node 1: Repo Mapper -->
+  <rect x="80" y="250" width="320" height="220" rx="12" fill="#111827" stroke="#00E5FF" stroke-width="3"/>
+  <text x="108" y="302" fill="#F8FAFC" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="28" font-weight="700">1. Repo Mapper</text>
+  <text x="108" y="344" fill="#94A3B8" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="20">AST + regex symbol extraction</text>
+  <text x="108" y="394" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="16">scripts/repo_mapper.py:map_repo:160-236</text>
+  <text x="108" y="426" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="16">out: module_truth.json</text>
+
+  <!-- Arrow 1->2 -->
+  <path d="M 400 360 L 470 360" stroke="#00E5FF" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Node 2: Portable SSML + Visuals -->
+  <rect x="480" y="250" width="340" height="220" rx="12" fill="#111827" stroke="#243047" stroke-width="2.5"/>
+  <text x="508" y="302" fill="#F8FAFC" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="28" font-weight="700">2. Passive Explainer</text>
+  <text x="508" y="344" fill="#94A3B8" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="20">HTML5 player + Portable SSML</text>
+  <text x="508" y="394" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="16">scripts/ssml_export.py:compile_ssml:48-112</text>
+  <text x="508" y="426" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="16">out: scene.html + narration.ssml</text>
+
+  <!-- Arrow 2->3 -->
+  <path d="M 820 360 L 890 360" stroke="#00E5FF" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Node 3: Deslop + Citation Gate -->
+  <rect x="900" y="250" width="320" height="220" rx="12" fill="#111827" stroke="#243047" stroke-width="2.5"/>
+  <text x="928" y="302" fill="#F8FAFC" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="28" font-weight="700">3. Quality Gates</text>
+  <text x="928" y="344" fill="#94A3B8" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="20">Mayer linter + anchor verifier</text>
+  <text x="928" y="394" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="16">scripts/deslop_scan.mjs:scanText:21</text>
+  <text x="928" y="426" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="16">scripts/verify_citations.py:verify_citations:28-73</text>
+
+  <!-- Arrow 3->4 -->
+  <path d="M 1060 470 L 1060 545" stroke="#00E5FF" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Node 4: Let's Cook Feynman Loop -->
+  <rect x="480" y="555" width="740" height="220" rx="12" fill="#1A2234" stroke="#00E5FF" stroke-width="3"/>
+  <text x="512" y="610" fill="#F8FAFC" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="30" font-weight="700">4. Let's Cook Loop + RSI Telemetry</text>
+  <text x="512" y="652" fill="#94A3B8" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="21">Closed-code Feynman exam, HypoCompass buggy-agent defense, 0-100 Cooking Score</text>
+  <text x="512" y="704" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="17">scripts/verify_citations.py:run_feynman_eval:187-229</text>
+  <text x="512" y="738" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="17">feedback loop -> .larpmax/telemetry.jsonl feeds next module's subgoals</text>
+
+  <!-- Feedback Arrow 4->1 -->
+  <path d="M 480 665 L 240 665 L 240 480" stroke="#00E5FF" stroke-width="2.5" stroke-dasharray="8 6" fill="none" marker-end="url(#arr)"/>
+  <text x="256" y="646" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="16">RSI bottleneck feedback</text>
+</svg>

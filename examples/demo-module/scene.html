@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en" data-style="obsidian">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>larpmax Demo Module: Core Grounding Pipeline</title>
+<style>
+  :root, :root[data-style="obsidian"] {
+    --bg: #07090F;
+    --surface: #111827;
+    --surface-2: #1A2234;
+    --ink: #F8FAFC;
+    --muted: #94A3B8;
+    --accent: #00E5FF;
+    --accent-soft: rgba(0, 229, 255, 0.14);
+    --border: #243047;
+    --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --radius: 10px;
+  }
+
+  :root[data-style="paper"] {
+    --bg: #F7F6F3;
+    --surface: #FFFFFF;
+    --surface-2: #EFECE6;
+    --ink: #1A1A1A;
+    --muted: #5C5C57;
+    --accent: #D9480F;
+    --accent-soft: rgba(217, 72, 15, 0.10);
+    --border: #1A1A1A;
+    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --radius: 6px;
+  }
+
+  :root[data-style="chalk"] {
+    --bg: #1A2B24;
+    --surface: #21352D;
+    --surface-2: #15231D;
+    --ink: #F3F4F6;
+    --muted: #9CAFA6;
+    --accent: #FDE68A;
+    --accent-soft: rgba(253, 230, 138, 0.14);
+    --border: #4A665A;
+    --font-sans: "STIX Two Text", "Lora", Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --radius: 4px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .stage {
+    flex: 1;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 40px 56px 28px 56px;
+    gap: 24px;
+    max-width: 1920px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 14px;
+  }
+
+  .module-tag {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    margin-right: 16px;
+  }
+
+  .module-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .focus-label {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    color: var(--muted);
+  }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 32px;
+    align-items: center;
+    min-height: 0;
+  }
+
+  .diagram-panel, .code-panel {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .panel-label {
+    font-family: var(--font-mono);
+    font-size: 22px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  svg.flow-svg {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    display: block;
+  }
+
+  .node-box {
+    fill: var(--surface-2);
+    stroke: var(--border);
+    stroke-width: 2.5;
+    transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.25s ease;
+  }
+
+  .node-group {
+    opacity: 0.3;
+    transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .node-group.active {
+    opacity: 1;
+  }
+
+  .node-group.active .node-box {
+    stroke: var(--accent);
+    stroke-width: 3.5;
+    fill: var(--accent-soft);
+  }
+
+  .node-title {
+    fill: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  .node-sub {
+    fill: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 15px;
+  }
+
+  .edge-line {
+    stroke: var(--border);
+    stroke-width: 2.5;
+    fill: none;
+    opacity: 0.35;
+  }
+
+  .edge-line.active {
+    stroke: var(--accent);
+    stroke-width: 3.5;
+    opacity: 1;
+  }
+
+  .code-anchor {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    word-break: break-all;
+  }
+
+  .code-lens {
+    font-family: var(--font-mono);
+    font-size: 21px;
+    line-height: 1.55;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 0;
+    overflow: hidden;
+  }
+
+  .code-line {
+    display: flex;
+    padding: 2px 18px;
+    border-left: 4px solid transparent;
+    color: var(--muted);
+    white-space: pre;
+  }
+
+  .code-line.highlight {
+    background: var(--accent-soft);
+    border-left-color: var(--accent);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .ln {
+    width: 48px;
+    flex-shrink: 0;
+    color: var(--muted);
+    user-select: none;
+  }
+
+  .takeaway {
+    margin-top: 18px;
+    font-size: 24px;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .subtitle-bar {
+    text-align: center;
+    padding: 12px 24px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .subtitle-text {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 56px;
+    background: var(--surface-2);
+    border-top: 2px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 16px;
+  }
+
+  body.render-mode .controls {
+    display: none;
+  }
+
+  .controls button, .controls select {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .controls input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent);
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="header">
+      <div>
+        <span class="module-tag" id="modTag">DEMO</span>
+        <span class="module-title" id="modTitle">How larpmax Grounds Every Lesson</span>
+      </div>
+      <div class="focus-label" id="focusLabel">Repo Mapper</div>
+    </div>
+
+    <div class="main-grid">
+      <div class="diagram-panel">
+        <div class="panel-label">MENTAL MODEL</div>
+        <svg class="flow-svg" id="flowSvg" viewBox="0 0 820 440" role="img" aria-label="larpmax pipeline diagram"></svg>
+      </div>
+
+      <div class="code-panel">
+        <div class="panel-label">CODE LENS</div>
+        <div class="code-anchor" id="codeAnchor">scripts/repo_mapper.py:map_repo:160-236</div>
+        <div class="code-lens" id="codeLens"></div>
+        <div class="takeaway" id="takeawayText"></div>
+      </div>
+    </div>
+
+    <div class="subtitle-bar">
+      <div class="subtitle-text" id="subtitleText"></div>
+    </div>
+  </div>
+
+  <div class="controls" aria-label="Interactive player controls">
+    <button id="playBtn" type="button">Play</button>
+    <button id="prevBtn" type="button">Prev Beat</button>
+    <button id="nextBtn" type="button">Next Beat</button>
+    <input id="scrubber" type="range" min="0" max="100" step="0.05" value="0" aria-label="Timeline scrubber">
+    <span id="timeLabel">0.0s</span>
+    <label for="styleSelect">Style:</label>
+    <select id="styleSelect">
+      <option value="obsidian">Obsidian Signal</option>
+      <option value="paper">Monochrome Paper</option>
+      <option value="chalk">Chalkboard Proof</option>
+    </select>
+  </div>
+
+<script>
+const MODULE_DATA = {
+  tag: "LARPMAX",
+  title: "How larpmax Grounds Every Lesson",
+  nodes: [
+    { id: "map", x: 30, y: 60, w: 220, h: 110, title: "Repo Mapper", sub: "module_truth.json" },
+    { id: "ssml", x: 300, y: 60, w: 220, h: 110, title: "Portable SSML", sub: "narration.ssml" },
+    { id: "gate", x: 570, y: 60, w: 220, h: 110, title: "Quality Gates", sub: "deslop + verify" },
+    { id: "cook", x: 300, y: 260, w: 220, h: 110, title: "Let's Cook", sub: "0-100 score" }
+  ],
+  edges: [
+    { id: "e1", from: "map", to: "ssml" },
+    { id: "e2", from: "ssml", to: "gate" },
+    { id: "e3", from: "gate", to: "cook" }
+  ],
+  beats: [
+    {
+      start: 0,
+      end: 6,
+      focus: "Repo Mapper",
+      activeNode: "map",
+      activeEdge: null,
+      anchor: "scripts/repo_mapper.py:map_repo:160-236",
+      highlightLine: 146,
+      code: [
+        [145, "def map_repo(root: Path, max_files: int = 200):"],
+        [146, "    # Extract AST symbols before LLM generation"],
+        [147, "    files, edges = [], []"],
+        [148, "    return {'modules': modules, 'files': files}"]
+      ],
+      takeaway: "Deterministic AST anchors stop models from inventing functions.",
+      subtitle: "Map symbols and line numbers before writing."
+    },
+    {
+      start: 6,
+      end: 12,
+      focus: "Portable SSML",
+      activeNode: "ssml",
+      activeEdge: "e1",
+      anchor: "scripts/ssml_export.py:compile_ssml:48-112",
+      highlightLine: 49,
+      code: [
+        [48, "def compile_ssml(text: str, lexicon: dict):"],
+        [49, "    # Strict cross-engine SSML subset + escapes"],
+        [50, "    # Caps breaks <= 10s, strips proprietary tags"],
+        [51, "    return ssml_xml, plain_cues"]
+      ],
+      takeaway: "Paste SSML into any TTS engine or run edge-tts locally.",
+      subtitle: "Portable SSML works across any voice provider."
+    },
+    {
+      start: 12,
+      end: 18,
+      focus: "Quality Gates",
+      activeNode: "gate",
+      activeEdge: "e2",
+      anchor: "scripts/verify_citations.py:verify_citations:28-73",
+      highlightLine: 28,
+      code: [
+        [27, "def verify_citations(truth: dict, files: list):"],
+        [28, "    # Every file:symbol:line checked vs truth"],
+        [29, "    # Paired with scripts/deslop_scan.mjs:scanText:21"],
+        [30, "    return {'accuracy_pct': pct, 'invalid': bad}"]
+      ],
+      takeaway: "Visual de-slop and citation checks block hallucinated slides.",
+      subtitle: "Every code anchor is checked against truth."
+    },
+    {
+      start: 18,
+      end: 24,
+      focus: "Let's Cook Loop",
+      activeNode: "cook",
+      activeEdge: "e3",
+      anchor: "scripts/verify_citations.py:run_feynman_eval:187-229",
+      highlightLine: 119,
+      code: [
+        [118, "def run_feynman_eval() -> dict:"],
+        [119, "    # 10 planted-flaw cases test anti-sycophancy"],
+        [120, "    # Must catch broken causal chains reliably"],
+        [121, "    return {'recall_pct': recall}"]
+      ],
+      takeaway: "Teach it back with closed code to earn a Cooked score.",
+      subtitle: "Close the editor and defend your mental model."
+    }
+  ]
+};
+
+(function initPlayer(data) {
+  const params = new URLSearchParams(window.location.search);
+  const styleParam = params.get("style");
+  if (styleParam && ["obsidian", "paper", "chalk"].includes(styleParam)) {
+    document.documentElement.setAttribute("data-style", styleParam);
+  }
+  if (params.get("render") === "1" || navigator.webdriver) {
+    document.body.classList.add("render-mode");
+  }
+
+  document.getElementById("modTag").textContent = data.tag;
+  document.getElementById("modTitle").textContent = data.title;
+
+  const svg = document.getElementById("flowSvg");
+  const nodeMap = Object.fromEntries(data.nodes.map((n) => [n.id, n]));
+  const ns = "http://www.w3.org/2000/svg";
+
+  const defs = document.createElementNS(ns, "defs");
+  defs.innerHTML = `<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/></marker>`;
+  svg.appendChild(defs);
+
+  data.edges.forEach((e) => {
+    const a = nodeMap[e.from];
+    const b = nodeMap[e.to];
+    const line = document.createElementNS(ns, "path");
+    let d;
+    if (a.y === b.y) {
+      const x1 = a.x + a.w;
+      const y1 = a.y + a.h / 2;
+      const x2 = b.x - 4;
+      const y2 = b.y + b.h / 2;
+      const mx = (x1 + x2) / 2;
+      d = `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
+    } else {
+      const x1 = a.x + a.w / 2;
+      const y1 = a.y + a.h;
+      const x2 = b.x + b.w / 2;
+      const y2 = b.y - 4;
+      d = `M ${x1} ${y1} C ${x1} ${y1 + 60}, ${x2} ${y2 - 60}, ${x2} ${y2}`;
+    }
+    line.setAttribute("d", d);
+    line.setAttribute("class", "edge-line");
+    line.setAttribute("id", `edge-${e.id}`);
+    line.setAttribute("marker-end", "url(#arrow)");
+    svg.appendChild(line);
+  });
+
+  data.nodes.forEach((n) => {
+    const g = document.createElementNS(ns, "g");
+    g.setAttribute("class", "node-group");
+    g.setAttribute("id", `node-${n.id}`);
+    g.innerHTML = `
+      <rect class="node-box" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10"></rect>
+      <text class="node-title" x="${n.x + n.w / 2}" y="${n.y + 46}" text-anchor="middle">${n.title}</text>
+      <text class="node-sub" x="${n.x + n.w / 2}" y="${n.y + 76}" text-anchor="middle">${n.sub}</text>
+    `;
+    svg.appendChild(g);
+  });
+
+  const totalDuration = data.beats[data.beats.length - 1].end;
+  const scrubber = document.getElementById("scrubber");
+  scrubber.max = String(totalDuration);
+
+  function renderAt(t) {
+    const clamped = Math.max(0, Math.min(totalDuration, Number(t) || 0));
+    let idx = data.beats.findIndex((b) => clamped >= b.start && clamped < b.end);
+    if (idx === -1) idx = data.beats.length - 1;
+    const beat = data.beats[idx];
+
+    document.getElementById("focusLabel").textContent = beat.focus || "";
+    data.nodes.forEach((n) => {
+      document.getElementById(`node-${n.id}`).classList.toggle("active", n.id === beat.activeNode);
+    });
+    data.edges.forEach((e) => {
+      document.getElementById(`edge-${e.id}`).classList.toggle("active", e.id === beat.activeEdge);
+    });
+
+    document.getElementById("codeAnchor").textContent = beat.anchor;
+    const lens = document.getElementById("codeLens");
+    lens.innerHTML = "";
+    beat.code.slice(0, 6).forEach(([ln, text]) => {
+      const row = document.createElement("div");
+      row.className = "code-line" + (ln === beat.highlightLine ? " highlight" : "");
+      const num = document.createElement("span");
+      num.className = "ln";
+      num.textContent = String(ln).padStart(3, " ");
+      const code = document.createElement("span");
+      code.textContent = text;
+      row.appendChild(num);
+      row.appendChild(code);
+      lens.appendChild(row);
+    });
+
+    document.getElementById("takeawayText").textContent = beat.takeaway;
+    document.getElementById("subtitleText").textContent = beat.subtitle;
+    scrubber.value = String(clamped);
+    document.getElementById("timeLabel").textContent = `${clamped.toFixed(1)}s`;
+  }
+
+  let currentTime = 0;
+  let playing = false;
+  let lastFrame = 0;
+
+  function tick(now) {
+    if (!playing) return;
+    const dt = (now - lastFrame) / 1000;
+    lastFrame = now;
+    currentTime += dt;
+    if (currentTime >= totalDuration) {
+      currentTime = totalDuration;
+      playing = false;
+      document.getElementById("playBtn").textContent = "Play";
+    }
+    renderAt(currentTime);
+    if (playing) requestAnimationFrame(tick);
+  }
+
+  document.getElementById("playBtn").addEventListener("click", () => {
+    playing = !playing;
+    if (playing && currentTime >= totalDuration) currentTime = 0;
+    document.getElementById("playBtn").textContent = playing ? "Pause" : "Play";
+    if (playing) {
+      lastFrame = performance.now();
+      requestAnimationFrame(tick);
+    }
+  });
+
+  document.getElementById("prevBtn").addEventListener("click", () => {
+    const idx = data.beats.findIndex((b) => currentTime >= b.start && currentTime < b.end);
+    const prev = Math.max(0, (idx === -1 ? data.beats.length - 1 : idx) - 1);
+    currentTime = data.beats[prev].start;
+    renderAt(currentTime);
+  });
+
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    const idx = data.beats.findIndex((b) => currentTime >= b.start && currentTime < b.end);
+    const next = Math.min(data.beats.length - 1, (idx === -1 ? data.beats.length - 1 : idx) + 1);
+    currentTime = data.beats[next].start;
+    renderAt(currentTime);
+  });
+
+  scrubber.addEventListener("input", (e) => {
+    currentTime = Number(e.target.value);
+    renderAt(currentTime);
+  });
+
+  const styleSelect = document.getElementById("styleSelect");
+  styleSelect.value = document.documentElement.getAttribute("data-style") || "obsidian";
+  styleSelect.addEventListener("change", (e) => {
+    document.documentElement.setAttribute("data-style", e.target.value);
+  });
+
+  window.__MOTION = {
+    duration: totalDuration,
+    seek(t) {
+      document.body.classList.add("render-mode");
+      currentTime = Number(t) || 0;
+      renderAt(currentTime);
+    }
+  };
+
+  renderAt(0);
+})(MODULE_DATA);
+</script>
+</body>
+</html>

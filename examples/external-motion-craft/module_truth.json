@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.0",
+  "repo_name": "motion-craft",
+  "summary": {
+    "total_files": 6,
+    "total_symbols": 25,
+    "total_internal_edges": 0,
+    "module_count": 1
+  },
+  "modules": [
+    {
+      "id": "mod-01-scripts",
+      "subgoal_group": "scripts",
+      "files": [
+        "scripts/deslop-scan.mjs",
+        "scripts/pace-audit.mjs",
+        "scripts/pick-skills.mjs",
+        "scripts/render.mjs",
+        "scripts/verify.mjs",
+        "scripts/vo_pauses.py"
+      ],
+      "total_lines": 797,
+      "recommended_video_minutes": 4,
+      "key_anchors": [
+        "scripts/deslop-scan.mjs:scanText:19",
+        "scripts/deslop-scan.mjs:runSelfTest:33",
+        "scripts/pace-audit.mjs:auditTimeline:9",
+        "scripts/pace-audit.mjs:runSelfTest:45",
+        "scripts/pick-skills.mjs:loadIndex:15",
+        "scripts/pick-skills.mjs:pickSkills:19",
+        "scripts/pick-skills.mjs:runSelfTest:45",
+        "scripts/render.mjs:printHelp:17",
+        "scripts/render.mjs:parseArgs:36",
+        "scripts/render.mjs:findChrome:59",
+        "scripts/render.mjs:getFreePort:80",
+        "scripts/render.mjs:httpGetJson:91"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "scripts/deslop-scan.mjs",
+      "language": "javascript",
+      "lines": 51,
+      "symbols": [
+        {
+          "name": "scanText",
+          "kind": "function",
+          "start_line": 19,
+          "end_line": 19,
+          "anchor": "scripts/deslop-scan.mjs:scanText:19"
+        },
+        {
+          "name": "runSelfTest",
+          "kind": "function",
+          "start_line": 33,
+          "end_line": 33,
+          "anchor": "scripts/deslop-scan.mjs:runSelfTest:33"
+        }
+      ],
+      "imports": [
+        "node:assert/strict",
+        "node:fs"
+      ]
+    },
+    {
+      "path": "scripts/pace-audit.mjs",
+      "language": "javascript",
+      "lines": 77,
+      "symbols": [
+        {
+          "name": "auditTimeline",
+          "kind": "function",
+          "start_line": 9,
+          "end_line": 9,
+          "anchor": "scripts/pace-audit.mjs:auditTimeline:9"
+        },
+        {
+          "name": "runSelfTest",
+          "kind": "function",
+          "start_line": 45,
+          "end_line": 45,
+          "anchor": "scripts/pace-audit.mjs:runSelfTest:45"
+        }
+      ],
+      "imports": [
+        "node:assert/strict",
+        "node:fs"
+      ]
+    },
+    {
+      "path": "scripts/pick-skills.mjs",
+      "language": "javascript",
+      "lines": 75,
+      "symbols": [
+        {
+          "name": "loadIndex",
+          "kind": "function",
+          "start_line": 15,
+          "end_line": 15,
+          "anchor": "scripts/pick-skills.mjs:loadIndex:15"
+        },
+        {
+          "name": "pickSkills",
+          "kind": "function",
+          "start_line": 19,
+          "end_line": 19,
+          "anchor": "scripts/pick-skills.mjs:pickSkills:19"
+        },
+        {
+          "name": "runSelfTest",
+          "kind": "function",
+          "start_line": 45,
+          "end_line": 45,
+          "anchor": "scripts/pick-skills.mjs:runSelfTest:45"
+        }
+      ],
+      "imports": [
+        "node:assert/strict",
+        "node:fs",
+        "node:path",
+        "node:url"
+      ]
+    },
+    {
+      "path": "scripts/render.mjs",
+      "language": "javascript",
+      "lines": 447,
+      "symbols": [
+        {
+          "name": "printHelp",
+          "kind": "function",
+          "start_line": 17,
+          "end_line": 17,
+          "anchor": "scripts/render.mjs:printHelp:17"
+        },
+        {
+          "name": "parseArgs",
+          "kind": "function",
+          "start_line": 36,
+          "end_line": 36,
+          "anchor": "scripts/render.mjs:parseArgs:36"
+        },
+        {
+          "name": "findChrome",
+          "kind": "function",
+          "start_line": 59,
+          "end_line": 59,
+          "anchor": "scripts/render.mjs:findChrome:59"
+        },
+        {
+          "name": "getFreePort",
+          "kind": "function",
+          "start_line": 80,
+          "end_line": 80,
+          "anchor": "scripts/render.mjs:getFreePort:80"
+        },
+        {
+          "name": "httpGetJson",
+          "kind": "function",
+          "start_line": 91,
+          "end_line": 91,
+          "anchor": "scripts/render.mjs:httpGetJson:91"
+        },
+        {
+          "name": "encodeClientFrame",
+          "kind": "function",
+          "start_line": 108,
+          "end_line": 108,
+          "anchor": "scripts/render.mjs:encodeClientFrame:108"
+        },
+        {
+          "name": "CDPClient",
+          "kind": "class",
+          "start_line": 132,
+          "end_line": 132,
+          "anchor": "scripts/render.mjs:CDPClient:132"
+        },
+        {
+          "name": "launchChromium",
+          "kind": "function",
+          "start_line": 235,
+          "end_line": 235,
+          "anchor": "scripts/render.mjs:launchChromium:235"
+        },
+        {
+          "name": "runFfmpeg",
+          "kind": "function",
+          "start_line": 274,
+          "end_line": 274,
+          "anchor": "scripts/render.mjs:runFfmpeg:274"
+        },
+        {
+          "name": "selfTest",
+          "kind": "function",
+          "start_line": 287,
+          "end_line": 287,
+          "anchor": "scripts/render.mjs:selfTest:287"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "start_line": 299,
+          "end_line": 299,
+          "anchor": "scripts/render.mjs:main:299"
+        },
+        {
+          "name": "captureAt",
+          "kind": "function",
+          "start_line": 351,
+          "end_line": 351,
+          "anchor": "scripts/render.mjs:captureAt:351"
+        }
+      ],
+      "imports": [
+        "node:child_process",
+        "node:crypto",
+        "node:fs",
+        "node:http",
+        "node:net",
+        "node:os",
+        "node:path",
+        "node:url"
+      ]
+    },
+    {
+      "path": "scripts/verify.mjs",
+      "language": "javascript",
+      "lines": 83,
+      "symbols": [
+        {
+          "name": "check",
+          "kind": "function",
+          "start_line": 11,
+          "end_line": 11,
+          "anchor": "scripts/verify.mjs:check:11"
+        },
+        {
+          "name": "walk",
+          "kind": "function",
+          "start_line": 58,
+          "end_line": 58,
+          "anchor": "scripts/verify.mjs:walk:58"
+        }
+      ],
+      "imports": [
+        "node:fs",
+        "node:path",
+        "node:url"
+      ]
+    },
+    {
+      "path": "scripts/vo_pauses.py",
+      "language": "python",
+      "lines": 64,
+      "symbols": [
+        {
+          "name": "parse_silences",
+          "kind": "function",
+          "start_line": 11,
+          "end_line": 19,
+          "anchor": "scripts/vo_pauses.py:parse_silences:11-19"
+        },
+        {
+          "name": "analyze_audio",
+          "kind": "function",
+          "start_line": 22,
+          "end_line": 35,
+          "anchor": "scripts/vo_pauses.py:analyze_audio:22-35"
+        },
+        {
+          "name": "self_test",
+          "kind": "function",
+          "start_line": 38,
+          "end_line": 42,
+          "anchor": "scripts/vo_pauses.py:self_test:38-42"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "start_line": 45,
+          "end_line": 60,
+          "anchor": "scripts/vo_pauses.py:main:45-60"
+        }
+      ],
+      "imports": [
+        "argparse",
+        "json",
+        "re",
+        "subprocess",
+        "sys"
+      ]
+    }
+  ],
+  "edges": []
+}

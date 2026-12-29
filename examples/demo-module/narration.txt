@@ -1,0 +1,11 @@
+[beat:01]
+Before an AI explains a single line of your project, larpmax runs a deterministic repo mapper. [pause:400ms] It parses Python ASTs and JS or TS files into exact file, symbol, and line anchors so the model cannot hallucinate functions that do not exist.
+
+[beat:02]
+Next, the narration script compiles into Portable SSML and plain-text cues. [pause:350ms] You can paste the SSML into any TTS provider you trust, or run edge-tts locally without locking into a paid voice API.
+
+[beat:03]
+Every visual explainer runs through two automated gates before you see it. [pause:350ms] First, deslop scan enforces Mayer coherence rules and 48-character subtitle limits. Second, verify citations checks every code anchor against module truth.
+
+[beat:04]
+Once you watch the module in your browser or render it to MP4, the Let's Cook loop begins. [pause:400ms] You close the code, teach the mechanism back in plain English, and defend against a buggy junior-dev hypothesis to earn your Cooking Score.

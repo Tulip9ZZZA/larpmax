@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#F7F6F3"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A1A1A"/>
+    </marker>
+  </defs>
+
+  <text x="80" y="90" fill="#D9480F" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">EXTERNAL REPO PROOF: MOTION CRAFT</text>
+  <text x="80" y="138" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="40" font-weight="700">Zero-Dep HTML-to-MP4 Pipeline Mapped by larpmax</text>
+  <line x1="80" y1="168" x2="1520" y2="168" stroke="#1A1A1A" stroke-width="2"/>
+
+  <!-- Node 1: Skill Picker -->
+  <rect x="80" y="250" width="330" height="210" rx="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.5"/>
+  <text x="108" y="302" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="26" font-weight="700">1. Skill Routing</text>
+  <text x="108" y="342" fill="#5C5C57" font-family="Inter, sans-serif" font-size="19">Selects relevant visual recipes</text>
+  <text x="108" y="392" fill="#D9480F" font-family="JetBrains Mono, monospace" font-size="15">scripts/pick-skills.mjs:pickSkills:19</text>
+  <text x="108" y="424" fill="#5C5C57" font-family="JetBrains Mono, monospace" font-size="15">scripts/pick-skills.mjs:loadIndex:15</text>
+
+  <path d="M 410 355 L 470 355" stroke="#1A1A1A" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Node 2: Audio & Pace -->
+  <rect x="480" y="250" width="340" height="210" rx="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.5"/>
+  <text x="508" y="302" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="26" font-weight="700">2. Pacing &amp; Pauses</text>
+  <text x="508" y="342" fill="#5C5C57" font-family="Inter, sans-serif" font-size="19">Voiceover silences &amp; beat audit</text>
+  <text x="508" y="392" fill="#D9480F" font-family="JetBrains Mono, monospace" font-size="15">scripts/vo_pauses.py:analyze_audio:22-35</text>
+  <text x="508" y="424" fill="#5C5C57" font-family="JetBrains Mono, monospace" font-size="15">scripts/pace-audit.mjs:auditTimeline:9</text>
+
+  <path d="M 820 355 L 880 355" stroke="#1A1A1A" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Node 3: Deslop & Verify -->
+  <rect x="890" y="250" width="330" height="210" rx="8" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.5"/>
+  <text x="918" y="302" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="26" font-weight="700">3. Deslop &amp; Verify</text>
+  <text x="918" y="342" fill="#5C5C57" font-family="Inter, sans-serif" font-size="19">Static lint &amp; repo hygiene</text>
+  <text x="918" y="392" fill="#D9480F" font-family="JetBrains Mono, monospace" font-size="15">scripts/deslop-scan.mjs:scanText:19</text>
+  <text x="918" y="424" fill="#5C5C57" font-family="JetBrains Mono, monospace" font-size="15">scripts/verify.mjs:check:11</text>
+
+  <path d="M 1055 460 L 1055 540" stroke="#1A1A1A" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Node 4: Headless CDP Renderer -->
+  <rect x="480" y="550" width="740" height="210" rx="8" fill="#EFECE6" stroke="#D9480F" stroke-width="3"/>
+  <text x="512" y="604" fill="#1A1A1A" font-family="Inter, sans-serif" font-size="28" font-weight="700">4. Headless Chromium CDP -> FFmpeg MP4</text>
+  <text x="512" y="646" fill="#5C5C57" font-family="Inter, sans-serif" font-size="20">Finds local Chrome, opens free debug port, drives window.__MOTION.seek(t)</text>
+  <text x="512" y="698" fill="#D9480F" font-family="JetBrains Mono, monospace" font-size="16">scripts/render.mjs:findChrome:59</text>
+  <text x="512" y="730" fill="#1A1A1A" font-family="JetBrains Mono, monospace" font-size="16">scripts/render.mjs:getFreePort:80  |  scripts/render.mjs:parseArgs:36</text>
+</svg>

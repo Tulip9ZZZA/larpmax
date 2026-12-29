@@ -1,0 +1,11 @@
+{
+  "citations": {
+    "total_citations": 9,
+    "verified_count": 9,
+    "missing_count": 0,
+    "accuracy_pct": 100.0,
+    "target_pct": 98.0,
+    "verdict": "PASS",
+    "missing": []
+  }
+}

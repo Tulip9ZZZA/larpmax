@@ -1,0 +1,2535 @@
+{
+  "schema_version": "1.1",
+  "repo_name": "safedupes-main",
+  "summary": {
+    "total_files": 24,
+    "total_symbols": 301,
+    "total_internal_edges": 0,
+    "module_count": 4,
+    "total_study_minutes": 48
+  },
+  "curriculum": [
+    {
+      "level": 1,
+      "module_id": "mod-01-crates-safedupes-core",
+      "title": "Level 1: Foundation (crates/safedupes-core)",
+      "layer": "Foundation",
+      "study_minutes": 15,
+      "video_minutes": 6,
+      "practice_minutes": 9,
+      "prerequisites": [],
+      "file_count": 17,
+      "key_anchors": [
+        "crates/safedupes-core/src/cleaner.rs:CleanerRule:20",
+        "crates/safedupes-core/src/cleaner.rs:default_files_only:37",
+        "crates/safedupes-core/src/cleaner.rs:defaults:43",
+        "crates/safedupes-core/src/cleaner.rs:load_rules:48",
+        "crates/safedupes-core/src/cleaner.rs:expand_home:59",
+        "crates/safedupes-core/src/cleaner.rs:is_protected:70"
+      ]
+    },
+    {
+      "level": 2,
+      "module_id": "mod-02-crates-safedupes-app",
+      "title": "Level 2: Surface (crates/safedupes-app)",
+      "layer": "Surface",
+      "study_minutes": 12,
+      "video_minutes": 6,
+      "practice_minutes": 6,
+      "prerequisites": [
+        "mod-01-crates-safedupes-core"
+      ],
+      "file_count": 4,
+      "key_anchors": [
+        "crates/safedupes-app/build.rs:main:1",
+        "crates/safedupes-app/src/icons.rs:Icon:9",
+        "crates/safedupes-app/src/icons.rs:paint:28",
+        "crates/safedupes-app/src/icons.rs:inline:282",
+        "crates/safedupes-app/src/icons.rs:icon_button:288",
+        "crates/safedupes-app/src/main.rs:main:31"
+      ]
+    },
+    {
+      "level": 3,
+      "module_id": "mod-03-crates-safedupes-cli",
+      "title": "Level 3: Surface (crates/safedupes-cli)",
+      "layer": "Surface",
+      "study_minutes": 11,
+      "video_minutes": 5,
+      "practice_minutes": 6,
+      "prerequisites": [
+        "mod-02-crates-safedupes-app"
+      ],
+      "file_count": 1,
+      "key_anchors": [
+        "crates/safedupes-cli/src/main.rs:Algo:20",
+        "crates/safedupes-cli/src/main.rs:Cli:32",
+        "crates/safedupes-cli/src/main.rs:Command:54",
+        "crates/safedupes-cli/src/main.rs:SnapshotAction:167",
+        "crates/safedupes-cli/src/main.rs:Session:176",
+        "crates/safedupes-cli/src/main.rs:main:182"
+      ]
+    },
+    {
+      "level": 4,
+      "module_id": "mod-04-scripts",
+      "title": "Level 4: Verification (scripts)",
+      "layer": "Verification",
+      "study_minutes": 10,
+      "video_minutes": 4,
+      "practice_minutes": 6,
+      "prerequisites": [
+        "mod-03-crates-safedupes-cli"
+      ],
+      "file_count": 2,
+      "key_anchors": [
+        "scripts/benchmark.py:build_fixture:32-59",
+        "scripts/benchmark.py:time_rust:62-69",
+        "scripts/benchmark.py:time_python:72-93",
+        "scripts/benchmark.py:main:96-127",
+        "scripts/release_smoke.py:run:24-39",
+        "scripts/release_smoke.py:main:42-147"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "mod-01-crates-safedupes-core",
+      "level": 1,
+      "layer": "Foundation",
+      "subgoal_group": "crates/safedupes-core",
+      "files": [
+        "crates/safedupes-core/src/cleaner.rs",
+        "crates/safedupes-core/src/config.rs",
+        "crates/safedupes-core/src/diagnostics.rs",
+        "crates/safedupes-core/src/errors.rs",
+        "crates/safedupes-core/src/findings.rs",
+        "crates/safedupes-core/src/grouping.rs",
+        "crates/safedupes-core/src/hardlink.rs",
+        "crates/safedupes-core/src/hashing.rs",
+        "crates/safedupes-core/src/lib.rs",
+        "crates/safedupes-core/src/manifests.rs",
+        "crates/safedupes-core/src/models.rs",
+        "crates/safedupes-core/src/perceptual.rs",
+        "crates/safedupes-core/src/quarantine.rs",
+        "crates/safedupes-core/src/recommend.rs",
+        "crates/safedupes-core/src/scanner.rs",
+        "crates/safedupes-core/src/similar.rs",
+        "crates/safedupes-core/src/snapshot.rs"
+      ],
+      "total_lines": 3934,
+      "recommended_video_minutes": 6,
+      "recommended_study_minutes": 15,
+      "key_anchors": [
+        "crates/safedupes-core/src/cleaner.rs:CleanerRule:20",
+        "crates/safedupes-core/src/cleaner.rs:default_files_only:37",
+        "crates/safedupes-core/src/cleaner.rs:defaults:43",
+        "crates/safedupes-core/src/cleaner.rs:load_rules:48",
+        "crates/safedupes-core/src/cleaner.rs:expand_home:59",
+        "crates/safedupes-core/src/cleaner.rs:is_protected:70",
+        "crates/safedupes-core/src/config.rs:HashAlgorithm:9",
+        "crates/safedupes-core/src/config.rs:HashAlgorithm:16",
+        "crates/safedupes-core/src/config.rs:as_str:17",
+        "crates/safedupes-core/src/config.rs:Config:56",
+        "crates/safedupes-core/src/config.rs:Default:85",
+        "crates/safedupes-core/src/config.rs:default:86"
+      ]
+    },
+    {
+      "id": "mod-02-crates-safedupes-app",
+      "level": 2,
+      "layer": "Surface",
+      "subgoal_group": "crates/safedupes-app",
+      "files": [
+        "crates/safedupes-app/build.rs",
+        "crates/safedupes-app/src/icons.rs",
+        "crates/safedupes-app/src/main.rs",
+        "crates/safedupes-app/src/theme.rs"
+      ],
+      "total_lines": 3614,
+      "recommended_video_minutes": 6,
+      "recommended_study_minutes": 12,
+      "key_anchors": [
+        "crates/safedupes-app/build.rs:main:1",
+        "crates/safedupes-app/src/icons.rs:Icon:9",
+        "crates/safedupes-app/src/icons.rs:paint:28",
+        "crates/safedupes-app/src/icons.rs:inline:282",
+        "crates/safedupes-app/src/icons.rs:icon_button:288",
+        "crates/safedupes-app/src/main.rs:main:31",
+        "crates/safedupes-app/src/main.rs:load_icon:47",
+        "crates/safedupes-app/src/main.rs:load_brand_mark:64",
+        "crates/safedupes-app/src/main.rs:ImageDecodeRequest:78",
+        "crates/safedupes-app/src/main.rs:WorkerMsg:84",
+        "crates/safedupes-app/src/main.rs:Tab:107",
+        "crates/safedupes-app/src/theme.rs:ThemeMode:13"
+      ]
+    },
+    {
+      "id": "mod-03-crates-safedupes-cli",
+      "level": 3,
+      "layer": "Surface",
+      "subgoal_group": "crates/safedupes-cli",
+      "files": [
+        "crates/safedupes-cli/src/main.rs"
+      ],
+      "total_lines": 1190,
+      "recommended_video_minutes": 5,
+      "recommended_study_minutes": 11,
+      "key_anchors": [
+        "crates/safedupes-cli/src/main.rs:Algo:20",
+        "crates/safedupes-cli/src/main.rs:Cli:32",
+        "crates/safedupes-cli/src/main.rs:Command:54",
+        "crates/safedupes-cli/src/main.rs:SnapshotAction:167",
+        "crates/safedupes-cli/src/main.rs:Session:176",
+        "crates/safedupes-cli/src/main.rs:main:182"
+      ]
+    },
+    {
+      "id": "mod-04-scripts",
+      "level": 4,
+      "layer": "Verification",
+      "subgoal_group": "scripts",
+      "files": [
+        "scripts/benchmark.py",
+        "scripts/release_smoke.py"
+      ],
+      "total_lines": 301,
+      "recommended_video_minutes": 4,
+      "recommended_study_minutes": 10,
+      "key_anchors": [
+        "scripts/benchmark.py:build_fixture:32-59",
+        "scripts/benchmark.py:time_rust:62-69",
+        "scripts/benchmark.py:time_python:72-93",
+        "scripts/benchmark.py:main:96-127",
+        "scripts/release_smoke.py:run:24-39",
+        "scripts/release_smoke.py:main:42-147",
+        "scripts/release_smoke.py:_records:150-166"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "crates/safedupes-app/build.rs",
+      "language": "rust",
+      "lines": 10,
+      "symbols": [
+        {
+          "name": "main",
+          "kind": "symbol",
+          "start_line": 1,
+          "end_line": 1,
+          "anchor": "crates/safedupes-app/build.rs:main:1"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-app/src/icons.rs",
+      "language": "rust",
+      "lines": 305,
+      "symbols": [
+        {
+          "name": "Icon",
+          "kind": "symbol",
+          "start_line": 9,
+          "end_line": 9,
+          "anchor": "crates/safedupes-app/src/icons.rs:Icon:9"
+        },
+        {
+          "name": "paint",
+          "kind": "symbol",
+          "start_line": 28,
+          "end_line": 28,
+          "anchor": "crates/safedupes-app/src/icons.rs:paint:28"
+        },
+        {
+          "name": "inline",
+          "kind": "symbol",
+          "start_line": 282,
+          "end_line": 282,
+          "anchor": "crates/safedupes-app/src/icons.rs:inline:282"
+        },
+        {
+          "name": "icon_button",
+          "kind": "symbol",
+          "start_line": 288,
+          "end_line": 288,
+          "anchor": "crates/safedupes-app/src/icons.rs:icon_button:288"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-app/src/main.rs",
+      "language": "rust",
+      "lines": 2987,
+      "symbols": [
+        {
+          "name": "main",
+          "kind": "symbol",
+          "start_line": 31,
+          "end_line": 31,
+          "anchor": "crates/safedupes-app/src/main.rs:main:31"
+        },
+        {
+          "name": "load_icon",
+          "kind": "symbol",
+          "start_line": 47,
+          "end_line": 47,
+          "anchor": "crates/safedupes-app/src/main.rs:load_icon:47"
+        },
+        {
+          "name": "load_brand_mark",
+          "kind": "symbol",
+          "start_line": 64,
+          "end_line": 64,
+          "anchor": "crates/safedupes-app/src/main.rs:load_brand_mark:64"
+        },
+        {
+          "name": "ImageDecodeRequest",
+          "kind": "symbol",
+          "start_line": 78,
+          "end_line": 78,
+          "anchor": "crates/safedupes-app/src/main.rs:ImageDecodeRequest:78"
+        },
+        {
+          "name": "WorkerMsg",
+          "kind": "symbol",
+          "start_line": 84,
+          "end_line": 84,
+          "anchor": "crates/safedupes-app/src/main.rs:WorkerMsg:84"
+        },
+        {
+          "name": "Tab",
+          "kind": "symbol",
+          "start_line": 107,
+          "end_line": 107,
+          "anchor": "crates/safedupes-app/src/main.rs:Tab:107"
+        },
+        {
+          "name": "SortOrder",
+          "kind": "symbol",
+          "start_line": 114,
+          "end_line": 114,
+          "anchor": "crates/safedupes-app/src/main.rs:SortOrder:114"
+        },
+        {
+          "name": "BannerKind",
+          "kind": "symbol",
+          "start_line": 121,
+          "end_line": 121,
+          "anchor": "crates/safedupes-app/src/main.rs:BannerKind:121"
+        },
+        {
+          "name": "ActionBanner",
+          "kind": "symbol",
+          "start_line": 127,
+          "end_line": 127,
+          "anchor": "crates/safedupes-app/src/main.rs:ActionBanner:127"
+        },
+        {
+          "name": "ImageState",
+          "kind": "symbol",
+          "start_line": 134,
+          "end_line": 134,
+          "anchor": "crates/safedupes-app/src/main.rs:ImageState:134"
+        },
+        {
+          "name": "PreviewModal",
+          "kind": "symbol",
+          "start_line": 140,
+          "end_line": 140,
+          "anchor": "crates/safedupes-app/src/main.rs:PreviewModal:140"
+        },
+        {
+          "name": "ManifestRecord",
+          "kind": "symbol",
+          "start_line": 149,
+          "end_line": 149,
+          "anchor": "crates/safedupes-app/src/main.rs:ManifestRecord:149"
+        },
+        {
+          "name": "SafeDupesApp",
+          "kind": "symbol",
+          "start_line": 158,
+          "end_line": 158,
+          "anchor": "crates/safedupes-app/src/main.rs:SafeDupesApp:158"
+        },
+        {
+          "name": "SafeDupesApp",
+          "kind": "symbol",
+          "start_line": 206,
+          "end_line": 206,
+          "anchor": "crates/safedupes-app/src/main.rs:SafeDupesApp:206"
+        },
+        {
+          "name": "new",
+          "kind": "symbol",
+          "start_line": 207,
+          "end_line": 207,
+          "anchor": "crates/safedupes-app/src/main.rs:new:207"
+        },
+        {
+          "name": "toggle_theme",
+          "kind": "symbol",
+          "start_line": 292,
+          "end_line": 292,
+          "anchor": "crates/safedupes-app/src/main.rs:toggle_theme:292"
+        },
+        {
+          "name": "add_folder_path",
+          "kind": "symbol",
+          "start_line": 302,
+          "end_line": 302,
+          "anchor": "crates/safedupes-app/src/main.rs:add_folder_path:302"
+        },
+        {
+          "name": "pick_folder",
+          "kind": "symbol",
+          "start_line": 322,
+          "end_line": 322,
+          "anchor": "crates/safedupes-app/src/main.rs:pick_folder:322"
+        },
+        {
+          "name": "start_scan",
+          "kind": "symbol",
+          "start_line": 328,
+          "end_line": 328,
+          "anchor": "crates/safedupes-app/src/main.rs:start_scan:328"
+        },
+        {
+          "name": "cancel_scan",
+          "kind": "symbol",
+          "start_line": 367,
+          "end_line": 367,
+          "anchor": "crates/safedupes-app/src/main.rs:cancel_scan:367"
+        },
+        {
+          "name": "rebuild_groups",
+          "kind": "symbol",
+          "start_line": 375,
+          "end_line": 375,
+          "anchor": "crates/safedupes-app/src/main.rs:rebuild_groups:375"
+        },
+        {
+          "name": "refresh_history",
+          "kind": "symbol",
+          "start_line": 391,
+          "end_line": 391,
+          "anchor": "crates/safedupes-app/src/main.rs:refresh_history:391"
+        },
+        {
+          "name": "selected_non_keepers",
+          "kind": "symbol",
+          "start_line": 395,
+          "end_line": 395,
+          "anchor": "crates/safedupes-app/src/main.rs:selected_non_keepers:395"
+        },
+        {
+          "name": "active_reclaim_stats",
+          "kind": "symbol",
+          "start_line": 457,
+          "end_line": 457,
+          "anchor": "crates/safedupes-app/src/main.rs:active_reclaim_stats:457"
+        },
+        {
+          "name": "quarantine_files",
+          "kind": "symbol",
+          "start_line": 493,
+          "end_line": 493,
+          "anchor": "crates/safedupes-app/src/main.rs:quarantine_files:493"
+        },
+        {
+          "name": "restore_manifest_path",
+          "kind": "symbol",
+          "start_line": 563,
+          "end_line": 563,
+          "anchor": "crates/safedupes-app/src/main.rs:restore_manifest_path:563"
+        },
+        {
+          "name": "restore_latest_manifest",
+          "kind": "symbol",
+          "start_line": 612,
+          "end_line": 612,
+          "anchor": "crates/safedupes-app/src/main.rs:restore_latest_manifest:612"
+        },
+        {
+          "name": "request_image",
+          "kind": "symbol",
+          "start_line": 627,
+          "end_line": 627,
+          "anchor": "crates/safedupes-app/src/main.rs:request_image:627"
+        },
+        {
+          "name": "handle_dropped_files",
+          "kind": "symbol",
+          "start_line": 647,
+          "end_line": 647,
+          "anchor": "crates/safedupes-app/src/main.rs:handle_dropped_files:647"
+        },
+        {
+          "name": "handle_shortcuts",
+          "kind": "symbol",
+          "start_line": 661,
+          "end_line": 661,
+          "anchor": "crates/safedupes-app/src/main.rs:handle_shortcuts:661"
+        },
+        {
+          "name": "ui_topbar",
+          "kind": "symbol",
+          "start_line": 701,
+          "end_line": 701,
+          "anchor": "crates/safedupes-app/src/main.rs:ui_topbar:701"
+        },
+        {
+          "name": "ui_segment",
+          "kind": "symbol",
+          "start_line": 809,
+          "end_line": 809,
+          "anchor": "crates/safedupes-app/src/main.rs:ui_segment:809"
+        },
+        {
+          "name": "ui_sidebar",
+          "kind": "symbol",
+          "start_line": 830,
+          "end_line": 830,
+          "anchor": "crates/safedupes-app/src/main.rs:ui_sidebar:830"
+        },
+        {
+          "name": "ui_statusbar",
+          "kind": "symbol",
+          "start_line": 1169,
+          "end_line": 1169,
+          "anchor": "crates/safedupes-app/src/main.rs:ui_statusbar:1169"
+        },
+        {
+          "name": "ui_action_banner",
+          "kind": "symbol",
+          "start_line": 1219,
+          "end_line": 1219,
+          "anchor": "crates/safedupes-app/src/main.rs:ui_action_banner:1219"
+        },
+        {
+          "name": "ui_empty_state",
+          "kind": "symbol",
+          "start_line": 1291,
+          "end_line": 1291,
+          "anchor": "crates/safedupes-app/src/main.rs:ui_empty_state:1291"
+        },
+        {
+          "name": "ui_goal_step",
+          "kind": "symbol",
+          "start_line": 1398,
+          "end_line": 1398,
+          "anchor": "crates/safedupes-app/src/main.rs:ui_goal_step:1398"
+        },
+        {
+          "name": "ui_scanning_state",
+          "kind": "symbol",
+          "start_line": 1428,
+          "end_line": 1428,
+          "anchor": "crates/safedupes-app/src/main.rs:ui_scanning_state:1428"
+        },
+        {
+          "name": "ui_results",
+          "kind": "symbol",
+          "start_line": 1511,
+          "end_line": 1511,
+          "anchor": "crates/safedupes-app/src/main.rs:ui_results:1511"
+        },
+        {
+          "name": "set_keeper",
+          "kind": "symbol",
+          "start_line": 1904,
+          "end_line": 1904,
+          "anchor": "crates/safedupes-app/src/main.rs:set_keeper:1904"
+        },
+        {
+          "name": "ui_group_card",
+          "kind": "symbol",
+          "start_line": 1927,
+          "end_line": 1927,
+          "anchor": "crates/safedupes-app/src/main.rs:ui_group_card:1927"
+        },
+        {
+          "name": "ui_history_tab",
+          "kind": "symbol",
+          "start_line": 2232,
+          "end_line": 2232,
+          "anchor": "crates/safedupes-app/src/main.rs:ui_history_tab:2232"
+        },
+        {
+          "name": "ui_preview_modal",
+          "kind": "symbol",
+          "start_line": 2445,
+          "end_line": 2445,
+          "anchor": "crates/safedupes-app/src/main.rs:ui_preview_modal:2445"
+        },
+        {
+          "name": "ui_preview_pane",
+          "kind": "symbol",
+          "start_line": 2571,
+          "end_line": 2571,
+          "anchor": "crates/safedupes-app/src/main.rs:ui_preview_pane:2571"
+        },
+        {
+          "name": "eframe",
+          "kind": "symbol",
+          "start_line": 2638,
+          "end_line": 2638,
+          "anchor": "crates/safedupes-app/src/main.rs:eframe:2638"
+        },
+        {
+          "name": "update",
+          "kind": "symbol",
+          "start_line": 2639,
+          "end_line": 2639,
+          "anchor": "crates/safedupes-app/src/main.rs:update:2639"
+        },
+        {
+          "name": "user_home_dir",
+          "kind": "symbol",
+          "start_line": 2791,
+          "end_line": 2791,
+          "anchor": "crates/safedupes-app/src/main.rs:user_home_dir:2791"
+        },
+        {
+          "name": "normalize_folder_input",
+          "kind": "symbol",
+          "start_line": 2799,
+          "end_line": 2799,
+          "anchor": "crates/safedupes-app/src/main.rs:normalize_folder_input:2799"
+        },
+        {
+          "name": "detect_quick_folders",
+          "kind": "symbol",
+          "start_line": 2816,
+          "end_line": 2816,
+          "anchor": "crates/safedupes-app/src/main.rs:detect_quick_folders:2816"
+        },
+        {
+          "name": "shorten_home",
+          "kind": "symbol",
+          "start_line": 2830,
+          "end_line": 2830,
+          "anchor": "crates/safedupes-app/src/main.rs:shorten_home:2830"
+        },
+        {
+          "name": "relative_to_roots",
+          "kind": "symbol",
+          "start_line": 2845,
+          "end_line": 2845,
+          "anchor": "crates/safedupes-app/src/main.rs:relative_to_roots:2845"
+        },
+        {
+          "name": "load_manifest_history",
+          "kind": "symbol",
+          "start_line": 2871,
+          "end_line": 2871,
+          "anchor": "crates/safedupes-app/src/main.rs:load_manifest_history:2871"
+        },
+        {
+          "name": "open_containing_folder",
+          "kind": "symbol",
+          "start_line": 2944,
+          "end_line": 2944,
+          "anchor": "crates/safedupes-app/src/main.rs:open_containing_folder:2944"
+        },
+        {
+          "name": "open_directory",
+          "kind": "symbol",
+          "start_line": 2950,
+          "end_line": 2950,
+          "anchor": "crates/safedupes-app/src/main.rs:open_directory:2950"
+        },
+        {
+          "name": "format_mtime",
+          "kind": "symbol",
+          "start_line": 2959,
+          "end_line": 2959,
+          "anchor": "crates/safedupes-app/src/main.rs:format_mtime:2959"
+        },
+        {
+          "name": "plural",
+          "kind": "symbol",
+          "start_line": 2966,
+          "end_line": 2966,
+          "anchor": "crates/safedupes-app/src/main.rs:plural:2966"
+        },
+        {
+          "name": "human_bytes",
+          "kind": "symbol",
+          "start_line": 2974,
+          "end_line": 2974,
+          "anchor": "crates/safedupes-app/src/main.rs:human_bytes:2974"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-app/src/theme.rs",
+      "language": "rust",
+      "lines": 312,
+      "symbols": [
+        {
+          "name": "ThemeMode",
+          "kind": "symbol",
+          "start_line": 13,
+          "end_line": 13,
+          "anchor": "crates/safedupes-app/src/theme.rs:ThemeMode:13"
+        },
+        {
+          "name": "Palette",
+          "kind": "symbol",
+          "start_line": 21,
+          "end_line": 21,
+          "anchor": "crates/safedupes-app/src/theme.rs:Palette:21"
+        },
+        {
+          "name": "Palette",
+          "kind": "symbol",
+          "start_line": 46,
+          "end_line": 46,
+          "anchor": "crates/safedupes-app/src/theme.rs:Palette:46"
+        },
+        {
+          "name": "for_mode",
+          "kind": "symbol",
+          "start_line": 47,
+          "end_line": 47,
+          "anchor": "crates/safedupes-app/src/theme.rs:for_mode:47"
+        },
+        {
+          "name": "apply",
+          "kind": "symbol",
+          "start_line": 103,
+          "end_line": 103,
+          "anchor": "crates/safedupes-app/src/theme.rs:apply:103"
+        },
+        {
+          "name": "primary_action",
+          "kind": "symbol",
+          "start_line": 181,
+          "end_line": 181,
+          "anchor": "crates/safedupes-app/src/theme.rs:primary_action:181"
+        },
+        {
+          "name": "danger_button",
+          "kind": "symbol",
+          "start_line": 216,
+          "end_line": 216,
+          "anchor": "crates/safedupes-app/src/theme.rs:danger_button:216"
+        },
+        {
+          "name": "secondary_button",
+          "kind": "symbol",
+          "start_line": 229,
+          "end_line": 229,
+          "anchor": "crates/safedupes-app/src/theme.rs:secondary_button:229"
+        },
+        {
+          "name": "chip_button",
+          "kind": "symbol",
+          "start_line": 238,
+          "end_line": 238,
+          "anchor": "crates/safedupes-app/src/theme.rs:chip_button:238"
+        },
+        {
+          "name": "badge",
+          "kind": "symbol",
+          "start_line": 256,
+          "end_line": 256,
+          "anchor": "crates/safedupes-app/src/theme.rs:badge:256"
+        },
+        {
+          "name": "card_frame",
+          "kind": "symbol",
+          "start_line": 274,
+          "end_line": 274,
+          "anchor": "crates/safedupes-app/src/theme.rs:card_frame:274"
+        },
+        {
+          "name": "reclaim_bar",
+          "kind": "symbol",
+          "start_line": 284,
+          "end_line": 284,
+          "anchor": "crates/safedupes-app/src/theme.rs:reclaim_bar:284"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-cli/src/main.rs",
+      "language": "rust",
+      "lines": 1190,
+      "symbols": [
+        {
+          "name": "Algo",
+          "kind": "symbol",
+          "start_line": 20,
+          "end_line": 20,
+          "anchor": "crates/safedupes-cli/src/main.rs:Algo:20"
+        },
+        {
+          "name": "Cli",
+          "kind": "symbol",
+          "start_line": 32,
+          "end_line": 32,
+          "anchor": "crates/safedupes-cli/src/main.rs:Cli:32"
+        },
+        {
+          "name": "Command",
+          "kind": "symbol",
+          "start_line": 54,
+          "end_line": 54,
+          "anchor": "crates/safedupes-cli/src/main.rs:Command:54"
+        },
+        {
+          "name": "SnapshotAction",
+          "kind": "symbol",
+          "start_line": 167,
+          "end_line": 167,
+          "anchor": "crates/safedupes-cli/src/main.rs:SnapshotAction:167"
+        },
+        {
+          "name": "Session",
+          "kind": "symbol",
+          "start_line": 176,
+          "end_line": 176,
+          "anchor": "crates/safedupes-cli/src/main.rs:Session:176"
+        },
+        {
+          "name": "main",
+          "kind": "symbol",
+          "start_line": 182,
+          "end_line": 182,
+          "anchor": "crates/safedupes-cli/src/main.rs:main:182"
+        },
+        {
+          "name": "print_json",
+          "kind": "symbol",
+          "start_line": 236,
+          "end_line": 236,
+          "anchor": "crates/safedupes-cli/src/main.rs:print_json:236"
+        },
+        {
+          "name": "print_table_groups",
+          "kind": "symbol",
+          "start_line": 243,
+          "end_line": 243,
+          "anchor": "crates/safedupes-cli/src/main.rs:print_table_groups:243"
+        },
+        {
+          "name": "print_table_similar",
+          "kind": "symbol",
+          "start_line": 273,
+          "end_line": 273,
+          "anchor": "crates/safedupes-cli/src/main.rs:print_table_similar:273"
+        },
+        {
+          "name": "human_bytes",
+          "kind": "symbol",
+          "start_line": 293,
+          "end_line": 293,
+          "anchor": "crates/safedupes-cli/src/main.rs:human_bytes:293"
+        },
+        {
+          "name": "parse_size",
+          "kind": "symbol",
+          "start_line": 308,
+          "end_line": 308,
+          "anchor": "crates/safedupes-cli/src/main.rs:parse_size:308"
+        },
+        {
+          "name": "mtime_of",
+          "kind": "symbol",
+          "start_line": 322,
+          "end_line": 322,
+          "anchor": "crates/safedupes-cli/src/main.rs:mtime_of:322"
+        },
+        {
+          "name": "failed_action",
+          "kind": "symbol",
+          "start_line": 339,
+          "end_line": 339,
+          "anchor": "crates/safedupes-cli/src/main.rs:failed_action:339"
+        },
+        {
+          "name": "run_scan",
+          "kind": "symbol",
+          "start_line": 358,
+          "end_line": 358,
+          "anchor": "crates/safedupes-cli/src/main.rs:run_scan:358"
+        },
+        {
+          "name": "load_session",
+          "kind": "symbol",
+          "start_line": 414,
+          "end_line": 414,
+          "anchor": "crates/safedupes-cli/src/main.rs:load_session:414"
+        },
+        {
+          "name": "save_session",
+          "kind": "symbol",
+          "start_line": 425,
+          "end_line": 425,
+          "anchor": "crates/safedupes-cli/src/main.rs:save_session:425"
+        },
+        {
+          "name": "cmd_scan",
+          "kind": "symbol",
+          "start_line": 455,
+          "end_line": 455,
+          "anchor": "crates/safedupes-cli/src/main.rs:cmd_scan:455"
+        },
+        {
+          "name": "session_or_fresh",
+          "kind": "symbol",
+          "start_line": 494,
+          "end_line": 494,
+          "anchor": "crates/safedupes-cli/src/main.rs:session_or_fresh:494"
+        },
+        {
+          "name": "cmd_duplicates",
+          "kind": "symbol",
+          "start_line": 509,
+          "end_line": 509,
+          "anchor": "crates/safedupes-cli/src/main.rs:cmd_duplicates:509"
+        },
+        {
+          "name": "cmd_similar",
+          "kind": "symbol",
+          "start_line": 532,
+          "end_line": 532,
+          "anchor": "crates/safedupes-cli/src/main.rs:cmd_similar:532"
+        },
+        {
+          "name": "cmd_large",
+          "kind": "symbol",
+          "start_line": 556,
+          "end_line": 556,
+          "anchor": "crates/safedupes-cli/src/main.rs:cmd_large:556"
+        },
+        {
+          "name": "cmd_old",
+          "kind": "symbol",
+          "start_line": 569,
+          "end_line": 569,
+          "anchor": "crates/safedupes-cli/src/main.rs:cmd_old:569"
+        },
+        {
+          "name": "cmd_hygiene",
+          "kind": "symbol",
+          "start_line": 582,
+          "end_line": 582,
+          "anchor": "crates/safedupes-cli/src/main.rs:cmd_hygiene:582"
+        },
+        {
+          "name": "fmt_date",
+          "kind": "symbol",
+          "start_line": 601,
+          "end_line": 601,
+          "anchor": "crates/safedupes-cli/src/main.rs:fmt_date:601"
+        },
+        {
+          "name": "cmd_clean",
+          "kind": "symbol",
+          "start_line": 610,
+          "end_line": 610,
+          "anchor": "crates/safedupes-cli/src/main.rs:cmd_clean:610"
+        },
+        {
+          "name": "cmd_quarantine",
+          "kind": "symbol",
+          "start_line": 674,
+          "end_line": 674,
+          "anchor": "crates/safedupes-cli/src/main.rs:cmd_quarantine:674"
+        },
+        {
+          "name": "cmd_restore",
+          "kind": "symbol",
+          "start_line": 757,
+          "end_line": 757,
+          "anchor": "crates/safedupes-cli/src/main.rs:cmd_restore:757"
+        },
+        {
+          "name": "cmd_verify",
+          "kind": "symbol",
+          "start_line": 780,
+          "end_line": 780,
+          "anchor": "crates/safedupes-cli/src/main.rs:cmd_verify:780"
+        },
+        {
+          "name": "cmd_doctor",
+          "kind": "symbol",
+          "start_line": 836,
+          "end_line": 836,
+          "anchor": "crates/safedupes-cli/src/main.rs:cmd_doctor:836"
+        },
+        {
+          "name": "cmd_hardlink",
+          "kind": "symbol",
+          "start_line": 896,
+          "end_line": 896,
+          "anchor": "crates/safedupes-cli/src/main.rs:cmd_hardlink:896"
+        },
+        {
+          "name": "cmd_snapshot",
+          "kind": "symbol",
+          "start_line": 942,
+          "end_line": 942,
+          "anchor": "crates/safedupes-cli/src/main.rs:cmd_snapshot:942"
+        },
+        {
+          "name": "cmd_whyfull",
+          "kind": "symbol",
+          "start_line": 995,
+          "end_line": 995,
+          "anchor": "crates/safedupes-cli/src/main.rs:cmd_whyfull:995"
+        },
+        {
+          "name": "cmd_smoke",
+          "kind": "symbol",
+          "start_line": 1032,
+          "end_line": 1032,
+          "anchor": "crates/safedupes-cli/src/main.rs:cmd_smoke:1032"
+        },
+        {
+          "name": "smoke_fail",
+          "kind": "symbol",
+          "start_line": 1187,
+          "end_line": 1187,
+          "anchor": "crates/safedupes-cli/src/main.rs:smoke_fail:1187"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/cleaner.rs",
+      "language": "rust",
+      "lines": 229,
+      "symbols": [
+        {
+          "name": "CleanerRule",
+          "kind": "symbol",
+          "start_line": 20,
+          "end_line": 20,
+          "anchor": "crates/safedupes-core/src/cleaner.rs:CleanerRule:20"
+        },
+        {
+          "name": "default_files_only",
+          "kind": "symbol",
+          "start_line": 37,
+          "end_line": 37,
+          "anchor": "crates/safedupes-core/src/cleaner.rs:default_files_only:37"
+        },
+        {
+          "name": "defaults",
+          "kind": "symbol",
+          "start_line": 43,
+          "end_line": 43,
+          "anchor": "crates/safedupes-core/src/cleaner.rs:defaults:43"
+        },
+        {
+          "name": "load_rules",
+          "kind": "symbol",
+          "start_line": 48,
+          "end_line": 48,
+          "anchor": "crates/safedupes-core/src/cleaner.rs:load_rules:48"
+        },
+        {
+          "name": "expand_home",
+          "kind": "symbol",
+          "start_line": 59,
+          "end_line": 59,
+          "anchor": "crates/safedupes-core/src/cleaner.rs:expand_home:59"
+        },
+        {
+          "name": "is_protected",
+          "kind": "symbol",
+          "start_line": 70,
+          "end_line": 70,
+          "anchor": "crates/safedupes-core/src/cleaner.rs:is_protected:70"
+        },
+        {
+          "name": "is_live_process_file",
+          "kind": "symbol",
+          "start_line": 79,
+          "end_line": 79,
+          "anchor": "crates/safedupes-core/src/cleaner.rs:is_live_process_file:79"
+        },
+        {
+          "name": "collect_candidates",
+          "kind": "symbol",
+          "start_line": 95,
+          "end_line": 95,
+          "anchor": "crates/safedupes-core/src/cleaner.rs:collect_candidates:95"
+        },
+        {
+          "name": "defaults_parse_and_match_known_paths",
+          "kind": "symbol",
+          "start_line": 183,
+          "end_line": 183,
+          "anchor": "crates/safedupes-core/src/cleaner.rs:defaults_parse_and_match_known_paths:183"
+        },
+        {
+          "name": "protected_paths_refused",
+          "kind": "symbol",
+          "start_line": 189,
+          "end_line": 189,
+          "anchor": "crates/safedupes-core/src/cleaner.rs:protected_paths_refused:189"
+        },
+        {
+          "name": "live_process_files_refused",
+          "kind": "symbol",
+          "start_line": 199,
+          "end_line": 199,
+          "anchor": "crates/safedupes-core/src/cleaner.rs:live_process_files_refused:199"
+        },
+        {
+          "name": "collect_candidates_respects_globs_and_guardrails",
+          "kind": "symbol",
+          "start_line": 206,
+          "end_line": 206,
+          "anchor": "crates/safedupes-core/src/cleaner.rs:collect_candidates_respects_globs_and_guardrails:206"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/config.rs",
+      "language": "rust",
+      "lines": 166,
+      "symbols": [
+        {
+          "name": "HashAlgorithm",
+          "kind": "symbol",
+          "start_line": 9,
+          "end_line": 9,
+          "anchor": "crates/safedupes-core/src/config.rs:HashAlgorithm:9"
+        },
+        {
+          "name": "HashAlgorithm",
+          "kind": "symbol",
+          "start_line": 16,
+          "end_line": 16,
+          "anchor": "crates/safedupes-core/src/config.rs:HashAlgorithm:16"
+        },
+        {
+          "name": "as_str",
+          "kind": "symbol",
+          "start_line": 17,
+          "end_line": 17,
+          "anchor": "crates/safedupes-core/src/config.rs:as_str:17"
+        },
+        {
+          "name": "Config",
+          "kind": "symbol",
+          "start_line": 56,
+          "end_line": 56,
+          "anchor": "crates/safedupes-core/src/config.rs:Config:56"
+        },
+        {
+          "name": "Default",
+          "kind": "symbol",
+          "start_line": 85,
+          "end_line": 85,
+          "anchor": "crates/safedupes-core/src/config.rs:Default:85"
+        },
+        {
+          "name": "default",
+          "kind": "symbol",
+          "start_line": 86,
+          "end_line": 86,
+          "anchor": "crates/safedupes-core/src/config.rs:default:86"
+        },
+        {
+          "name": "Config",
+          "kind": "symbol",
+          "start_line": 106,
+          "end_line": 106,
+          "anchor": "crates/safedupes-core/src/config.rs:Config:106"
+        },
+        {
+          "name": "data_dir",
+          "kind": "symbol",
+          "start_line": 108,
+          "end_line": 108,
+          "anchor": "crates/safedupes-core/src/config.rs:data_dir:108"
+        },
+        {
+          "name": "with_default_paths",
+          "kind": "symbol",
+          "start_line": 128,
+          "end_line": 128,
+          "anchor": "crates/safedupes-core/src/config.rs:with_default_paths:128"
+        },
+        {
+          "name": "excludes",
+          "kind": "symbol",
+          "start_line": 133,
+          "end_line": 133,
+          "anchor": "crates/safedupes-core/src/config.rs:excludes:133"
+        },
+        {
+          "name": "default_excludes_match_baseline",
+          "kind": "symbol",
+          "start_line": 143,
+          "end_line": 143,
+          "anchor": "crates/safedupes-core/src/config.rs:default_excludes_match_baseline:143"
+        },
+        {
+          "name": "safedupes_home_env_overrides",
+          "kind": "symbol",
+          "start_line": 153,
+          "end_line": 153,
+          "anchor": "crates/safedupes-core/src/config.rs:safedupes_home_env_overrides:153"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/diagnostics.rs",
+      "language": "rust",
+      "lines": 340,
+      "symbols": [
+        {
+          "name": "DiagnosticEntry",
+          "kind": "symbol",
+          "start_line": 13,
+          "end_line": 13,
+          "anchor": "crates/safedupes-core/src/diagnostics.rs:DiagnosticEntry:13"
+        },
+        {
+          "name": "DiagnosticSection",
+          "kind": "symbol",
+          "start_line": 26,
+          "end_line": 26,
+          "anchor": "crates/safedupes-core/src/diagnostics.rs:DiagnosticSection:26"
+        },
+        {
+          "name": "inspect",
+          "kind": "symbol",
+          "start_line": 32,
+          "end_line": 32,
+          "anchor": "crates/safedupes-core/src/diagnostics.rs:inspect:32"
+        },
+        {
+          "name": "filesystem_section",
+          "kind": "symbol",
+          "start_line": 42,
+          "end_line": 42,
+          "anchor": "crates/safedupes-core/src/diagnostics.rs:filesystem_section:42"
+        },
+        {
+          "name": "windows_volumes",
+          "kind": "symbol",
+          "start_line": 116,
+          "end_line": 116,
+          "anchor": "crates/safedupes-core/src/diagnostics.rs:windows_volumes:116"
+        },
+        {
+          "name": "system_files_section",
+          "kind": "symbol",
+          "start_line": 124,
+          "end_line": 124,
+          "anchor": "crates/safedupes-core/src/diagnostics.rs:system_files_section:124"
+        },
+        {
+          "name": "trash_section",
+          "kind": "symbol",
+          "start_line": 182,
+          "end_line": 182,
+          "anchor": "crates/safedupes-core/src/diagnostics.rs:trash_section:182"
+        },
+        {
+          "name": "snapshots_section",
+          "kind": "symbol",
+          "start_line": 215,
+          "end_line": 215,
+          "anchor": "crates/safedupes-core/src/diagnostics.rs:snapshots_section:215"
+        },
+        {
+          "name": "dir_size",
+          "kind": "symbol",
+          "start_line": 252,
+          "end_line": 252,
+          "anchor": "crates/safedupes-core/src/diagnostics.rs:dir_size:252"
+        },
+        {
+          "name": "top_level_sizes",
+          "kind": "symbol",
+          "start_line": 266,
+          "end_line": 266,
+          "anchor": "crates/safedupes-core/src/diagnostics.rs:top_level_sizes:266"
+        },
+        {
+          "name": "human",
+          "kind": "symbol",
+          "start_line": 296,
+          "end_line": 296,
+          "anchor": "crates/safedupes-core/src/diagnostics.rs:human:296"
+        },
+        {
+          "name": "inspect_returns_sections_without_crashing",
+          "kind": "symbol",
+          "start_line": 316,
+          "end_line": 316,
+          "anchor": "crates/safedupes-core/src/diagnostics.rs:inspect_returns_sections_without_crashing:316"
+        },
+        {
+          "name": "human_formatting",
+          "kind": "symbol",
+          "start_line": 325,
+          "end_line": 325,
+          "anchor": "crates/safedupes-core/src/diagnostics.rs:human_formatting:325"
+        },
+        {
+          "name": "dir_size_counts_files",
+          "kind": "symbol",
+          "start_line": 332,
+          "end_line": 332,
+          "anchor": "crates/safedupes-core/src/diagnostics.rs:dir_size_counts_files:332"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/errors.rs",
+      "language": "rust",
+      "lines": 45,
+      "symbols": [
+        {
+          "name": "CoreError",
+          "kind": "symbol",
+          "start_line": 9,
+          "end_line": 9,
+          "anchor": "crates/safedupes-core/src/errors.rs:CoreError:9"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/findings.rs",
+      "language": "rust",
+      "lines": 230,
+      "symbols": [
+        {
+          "name": "WalkEntry",
+          "kind": "symbol",
+          "start_line": 12,
+          "end_line": 12,
+          "anchor": "crates/safedupes-core/src/findings.rs:WalkEntry:12"
+        },
+        {
+          "name": "walk_files",
+          "kind": "symbol",
+          "start_line": 20,
+          "end_line": 20,
+          "anchor": "crates/safedupes-core/src/findings.rs:walk_files:20"
+        },
+        {
+          "name": "From",
+          "kind": "symbol",
+          "start_line": 103,
+          "end_line": 103,
+          "anchor": "crates/safedupes-core/src/findings.rs:From:103"
+        },
+        {
+          "name": "from",
+          "kind": "symbol",
+          "start_line": 104,
+          "end_line": 104,
+          "anchor": "crates/safedupes-core/src/findings.rs:from:104"
+        },
+        {
+          "name": "large_files",
+          "kind": "symbol",
+          "start_line": 116,
+          "end_line": 116,
+          "anchor": "crates/safedupes-core/src/findings.rs:large_files:116"
+        },
+        {
+          "name": "old_files",
+          "kind": "symbol",
+          "start_line": 127,
+          "end_line": 127,
+          "anchor": "crates/safedupes-core/src/findings.rs:old_files:127"
+        },
+        {
+          "name": "hygiene",
+          "kind": "symbol",
+          "start_line": 152,
+          "end_line": 152,
+          "anchor": "crates/safedupes-core/src/findings.rs:hygiene:152"
+        },
+        {
+          "name": "fixture",
+          "kind": "symbol",
+          "start_line": 172,
+          "end_line": 172,
+          "anchor": "crates/safedupes-core/src/findings.rs:fixture:172"
+        },
+        {
+          "name": "large_files_sorted_by_size",
+          "kind": "symbol",
+          "start_line": 180,
+          "end_line": 180,
+          "anchor": "crates/safedupes-core/src/findings.rs:large_files_sorted_by_size:180"
+        },
+        {
+          "name": "old_files_filtered_by_age",
+          "kind": "symbol",
+          "start_line": 193,
+          "end_line": 193,
+          "anchor": "crates/safedupes-core/src/findings.rs:old_files_filtered_by_age:193"
+        },
+        {
+          "name": "hygiene_finds_empty_and_broken",
+          "kind": "symbol",
+          "start_line": 215,
+          "end_line": 215,
+          "anchor": "crates/safedupes-core/src/findings.rs:hygiene_finds_empty_and_broken:215"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/grouping.rs",
+      "language": "rust",
+      "lines": 103,
+      "symbols": [
+        {
+          "name": "find_exact_groups",
+          "kind": "symbol",
+          "start_line": 11,
+          "end_line": 11,
+          "anchor": "crates/safedupes-core/src/grouping.rs:find_exact_groups:11"
+        },
+        {
+          "name": "total_reclaimable",
+          "kind": "symbol",
+          "start_line": 57,
+          "end_line": 57,
+          "anchor": "crates/safedupes-core/src/grouping.rs:total_reclaimable:57"
+        },
+        {
+          "name": "rec",
+          "kind": "symbol",
+          "start_line": 65,
+          "end_line": 65,
+          "anchor": "crates/safedupes-core/src/grouping.rs:rec:65"
+        },
+        {
+          "name": "groups_form_with_keeper",
+          "kind": "symbol",
+          "start_line": 81,
+          "end_line": 81,
+          "anchor": "crates/safedupes-core/src/grouping.rs:groups_form_with_keeper:81"
+        },
+        {
+          "name": "empty_files_grouped_only_when_asked",
+          "kind": "symbol",
+          "start_line": 98,
+          "end_line": 98,
+          "anchor": "crates/safedupes-core/src/grouping.rs:empty_files_grouped_only_when_asked:98"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/hardlink.rs",
+      "language": "rust",
+      "lines": 181,
+      "symbols": [
+        {
+          "name": "HardlinkOutcome",
+          "kind": "symbol",
+          "start_line": 21,
+          "end_line": 21,
+          "anchor": "crates/safedupes-core/src/hardlink.rs:HardlinkOutcome:21"
+        },
+        {
+          "name": "replace_with_hardlink",
+          "kind": "symbol",
+          "start_line": 32,
+          "end_line": 32,
+          "anchor": "crates/safedupes-core/src/hardlink.rs:replace_with_hardlink:32"
+        },
+        {
+          "name": "dev_of",
+          "kind": "symbol",
+          "start_line": 94,
+          "end_line": 94,
+          "anchor": "crates/safedupes-core/src/hardlink.rs:dev_of:94"
+        },
+        {
+          "name": "dev_of",
+          "kind": "symbol",
+          "start_line": 100,
+          "end_line": 100,
+          "anchor": "crates/safedupes-core/src/hardlink.rs:dev_of:100"
+        },
+        {
+          "name": "rec",
+          "kind": "symbol",
+          "start_line": 109,
+          "end_line": 109,
+          "anchor": "crates/safedupes-core/src/hardlink.rs:rec:109"
+        },
+        {
+          "name": "hardlink_replacement_is_reversible_and_verifying",
+          "kind": "symbol",
+          "start_line": 125,
+          "end_line": 125,
+          "anchor": "crates/safedupes-core/src/hardlink.rs:hardlink_replacement_is_reversible_and_verifying:125"
+        },
+        {
+          "name": "diverged_files_refused",
+          "kind": "symbol",
+          "start_line": 158,
+          "end_line": 158,
+          "anchor": "crates/safedupes-core/src/hardlink.rs:diverged_files_refused:158"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/hashing.rs",
+      "language": "rust",
+      "lines": 291,
+      "symbols": [
+        {
+          "name": "compute_hash",
+          "kind": "symbol",
+          "start_line": 23,
+          "end_line": 23,
+          "anchor": "crates/safedupes-core/src/hashing.rs:compute_hash:23"
+        },
+        {
+          "name": "compute_sha256",
+          "kind": "symbol",
+          "start_line": 88,
+          "end_line": 88,
+          "anchor": "crates/safedupes-core/src/hashing.rs:compute_sha256:88"
+        },
+        {
+          "name": "pump",
+          "kind": "symbol",
+          "start_line": 92,
+          "end_line": 92,
+          "anchor": "crates/safedupes-core/src/hashing.rs:pump:92"
+        },
+        {
+          "name": "hex_lower",
+          "kind": "symbol",
+          "start_line": 111,
+          "end_line": 111,
+          "anchor": "crates/safedupes-core/src/hashing.rs:hex_lower:111"
+        },
+        {
+          "name": "QuickSignature",
+          "kind": "symbol",
+          "start_line": 122,
+          "end_line": 122,
+          "anchor": "crates/safedupes-core/src/hashing.rs:QuickSignature:122"
+        },
+        {
+          "name": "QuickSignature",
+          "kind": "symbol",
+          "start_line": 129,
+          "end_line": 129,
+          "anchor": "crates/safedupes-core/src/hashing.rs:QuickSignature:129"
+        },
+        {
+          "name": "compute",
+          "kind": "symbol",
+          "start_line": 130,
+          "end_line": 130,
+          "anchor": "crates/safedupes-core/src/hashing.rs:compute:130"
+        },
+        {
+          "name": "sum_at",
+          "kind": "symbol",
+          "start_line": 153,
+          "end_line": 153,
+          "anchor": "crates/safedupes-core/src/hashing.rs:sum_at:153"
+        },
+        {
+          "name": "verify_file_unchanged",
+          "kind": "symbol",
+          "start_line": 181,
+          "end_line": 181,
+          "anchor": "crates/safedupes-core/src/hashing.rs:verify_file_unchanged:181"
+        },
+        {
+          "name": "meta_mtime",
+          "kind": "symbol",
+          "start_line": 205,
+          "end_line": 205,
+          "anchor": "crates/safedupes-core/src/hashing.rs:meta_mtime:205"
+        },
+        {
+          "name": "meta_mtime",
+          "kind": "symbol",
+          "start_line": 214,
+          "end_line": 214,
+          "anchor": "crates/safedupes-core/src/hashing.rs:meta_mtime:214"
+        },
+        {
+          "name": "tempdir",
+          "kind": "symbol",
+          "start_line": 228,
+          "end_line": 228,
+          "anchor": "crates/safedupes-core/src/hashing.rs:tempdir:228"
+        },
+        {
+          "name": "blake3_and_sha256_agree_on_content",
+          "kind": "symbol",
+          "start_line": 235,
+          "end_line": 235,
+          "anchor": "crates/safedupes-core/src/hashing.rs:blake3_and_sha256_agree_on_content:235"
+        },
+        {
+          "name": "quick_signature_differs_for_different_middles",
+          "kind": "symbol",
+          "start_line": 249,
+          "end_line": 249,
+          "anchor": "crates/safedupes-core/src/hashing.rs:quick_signature_differs_for_different_middles:249"
+        },
+        {
+          "name": "verify_file_unchanged_detects_edits",
+          "kind": "symbol",
+          "start_line": 265,
+          "end_line": 265,
+          "anchor": "crates/safedupes-core/src/hashing.rs:verify_file_unchanged_detects_edits:265"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/lib.rs",
+      "language": "rust",
+      "lines": 31,
+      "symbols": [],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/manifests.rs",
+      "language": "rust",
+      "lines": 474,
+      "symbols": [
+        {
+          "name": "ManifestEntry",
+          "kind": "symbol",
+          "start_line": 27,
+          "end_line": 27,
+          "anchor": "crates/safedupes-core/src/manifests.rs:ManifestEntry:27"
+        },
+        {
+          "name": "create_manifest",
+          "kind": "symbol",
+          "start_line": 38,
+          "end_line": 38,
+          "anchor": "crates/safedupes-core/src/manifests.rs:create_manifest:38"
+        },
+        {
+          "name": "load_manifest",
+          "kind": "symbol",
+          "start_line": 132,
+          "end_line": 132,
+          "anchor": "crates/safedupes-core/src/manifests.rs:load_manifest:132"
+        },
+        {
+          "name": "entry_field",
+          "kind": "symbol",
+          "start_line": 153,
+          "end_line": 153,
+          "anchor": "crates/safedupes-core/src/manifests.rs:entry_field:153"
+        },
+        {
+          "name": "verify_quarantined_file",
+          "kind": "symbol",
+          "start_line": 162,
+          "end_line": 162,
+          "anchor": "crates/safedupes-core/src/manifests.rs:verify_quarantined_file:162"
+        },
+        {
+          "name": "restore_from_manifest",
+          "kind": "symbol",
+          "start_line": 180,
+          "end_line": 180,
+          "anchor": "crates/safedupes-core/src/manifests.rs:restore_from_manifest:180"
+        },
+        {
+          "name": "copy_verified_without_overwrite",
+          "kind": "symbol",
+          "start_line": 258,
+          "end_line": 258,
+          "anchor": "crates/safedupes-core/src/manifests.rs:copy_verified_without_overwrite:258"
+        },
+        {
+          "name": "get_restore_preview",
+          "kind": "symbol",
+          "start_line": 324,
+          "end_line": 324,
+          "anchor": "crates/safedupes-core/src/manifests.rs:get_restore_preview:324"
+        },
+        {
+          "name": "workdir",
+          "kind": "symbol",
+          "start_line": 361,
+          "end_line": 361,
+          "anchor": "crates/safedupes-core/src/manifests.rs:workdir:361"
+        },
+        {
+          "name": "sample_action",
+          "kind": "symbol",
+          "start_line": 368,
+          "end_line": 368,
+          "anchor": "crates/safedupes-core/src/manifests.rs:sample_action:368"
+        },
+        {
+          "name": "manifest_roundtrip_and_restore",
+          "kind": "symbol",
+          "start_line": 390,
+          "end_line": 390,
+          "anchor": "crates/safedupes-core/src/manifests.rs:manifest_roundtrip_and_restore:390"
+        },
+        {
+          "name": "restore_never_overwrites_existing_destination",
+          "kind": "symbol",
+          "start_line": 420,
+          "end_line": 420,
+          "anchor": "crates/safedupes-core/src/manifests.rs:restore_never_overwrites_existing_destination:420"
+        },
+        {
+          "name": "restore_rejects_tampered_quarantine_file",
+          "kind": "symbol",
+          "start_line": 435,
+          "end_line": 435,
+          "anchor": "crates/safedupes-core/src/manifests.rs:restore_rejects_tampered_quarantine_file:435"
+        },
+        {
+          "name": "reads_v010_style_manifest",
+          "kind": "symbol",
+          "start_line": 446,
+          "end_line": 446,
+          "anchor": "crates/safedupes-core/src/manifests.rs:reads_v010_style_manifest:446"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/models.rs",
+      "language": "rust",
+      "lines": 162,
+      "symbols": [
+        {
+          "name": "FileRecord",
+          "kind": "symbol",
+          "start_line": 10,
+          "end_line": 10,
+          "anchor": "crates/safedupes-core/src/models.rs:FileRecord:10"
+        },
+        {
+          "name": "FileRecord",
+          "kind": "symbol",
+          "start_line": 39,
+          "end_line": 39,
+          "anchor": "crates/safedupes-core/src/models.rs:FileRecord:39"
+        },
+        {
+          "name": "filename",
+          "kind": "symbol",
+          "start_line": 41,
+          "end_line": 41,
+          "anchor": "crates/safedupes-core/src/models.rs:filename:41"
+        },
+        {
+          "name": "PerceptualFingerprint",
+          "kind": "symbol",
+          "start_line": 48,
+          "end_line": 48,
+          "anchor": "crates/safedupes-core/src/models.rs:PerceptualFingerprint:48"
+        },
+        {
+          "name": "MoveStatus",
+          "kind": "symbol",
+          "start_line": 60,
+          "end_line": 60,
+          "anchor": "crates/safedupes-core/src/models.rs:MoveStatus:60"
+        },
+        {
+          "name": "DuplicateGroup",
+          "kind": "symbol",
+          "start_line": 68,
+          "end_line": 68,
+          "anchor": "crates/safedupes-core/src/models.rs:DuplicateGroup:68"
+        },
+        {
+          "name": "SimilarGroup",
+          "kind": "symbol",
+          "start_line": 84,
+          "end_line": 84,
+          "anchor": "crates/safedupes-core/src/models.rs:SimilarGroup:84"
+        },
+        {
+          "name": "ScanSummary",
+          "kind": "symbol",
+          "start_line": 95,
+          "end_line": 95,
+          "anchor": "crates/safedupes-core/src/models.rs:ScanSummary:95"
+        },
+        {
+          "name": "QuarantineAction",
+          "kind": "symbol",
+          "start_line": 108,
+          "end_line": 108,
+          "anchor": "crates/safedupes-core/src/models.rs:QuarantineAction:108"
+        },
+        {
+          "name": "RestoreAction",
+          "kind": "symbol",
+          "start_line": 124,
+          "end_line": 124,
+          "anchor": "crates/safedupes-core/src/models.rs:RestoreAction:124"
+        },
+        {
+          "name": "Finding",
+          "kind": "symbol",
+          "start_line": 136,
+          "end_line": 136,
+          "anchor": "crates/safedupes-core/src/models.rs:Finding:136"
+        },
+        {
+          "name": "FindingKind",
+          "kind": "symbol",
+          "start_line": 147,
+          "end_line": 147,
+          "anchor": "crates/safedupes-core/src/models.rs:FindingKind:147"
+        },
+        {
+          "name": "CleanCandidate",
+          "kind": "symbol",
+          "start_line": 157,
+          "end_line": 157,
+          "anchor": "crates/safedupes-core/src/models.rs:CleanCandidate:157"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/perceptual.rs",
+      "language": "rust",
+      "lines": 245,
+      "symbols": [
+        {
+          "name": "fingerprint_file",
+          "kind": "symbol",
+          "start_line": 21,
+          "end_line": 21,
+          "anchor": "crates/safedupes-core/src/perceptual.rs:fingerprint_file:21"
+        },
+        {
+          "name": "fingerprint_image",
+          "kind": "symbol",
+          "start_line": 41,
+          "end_line": 41,
+          "anchor": "crates/safedupes-core/src/perceptual.rs:fingerprint_image:41"
+        },
+        {
+          "name": "resize_gray",
+          "kind": "symbol",
+          "start_line": 50,
+          "end_line": 50,
+          "anchor": "crates/safedupes-core/src/perceptual.rs:resize_gray:50"
+        },
+        {
+          "name": "ahash",
+          "kind": "symbol",
+          "start_line": 57,
+          "end_line": 57,
+          "anchor": "crates/safedupes-core/src/perceptual.rs:ahash:57"
+        },
+        {
+          "name": "dhash",
+          "kind": "symbol",
+          "start_line": 70,
+          "end_line": 70,
+          "anchor": "crates/safedupes-core/src/perceptual.rs:dhash:70"
+        },
+        {
+          "name": "phash",
+          "kind": "symbol",
+          "start_line": 88,
+          "end_line": 88,
+          "anchor": "crates/safedupes-core/src/perceptual.rs:phash:88"
+        },
+        {
+          "name": "dct2_32x32",
+          "kind": "symbol",
+          "start_line": 123,
+          "end_line": 123,
+          "anchor": "crates/safedupes-core/src/perceptual.rs:dct2_32x32:123"
+        },
+        {
+          "name": "dct_basis",
+          "kind": "symbol",
+          "start_line": 151,
+          "end_line": 151,
+          "anchor": "crates/safedupes-core/src/perceptual.rs:dct_basis:151"
+        },
+        {
+          "name": "hamming",
+          "kind": "symbol",
+          "start_line": 158,
+          "end_line": 158,
+          "anchor": "crates/safedupes-core/src/perceptual.rs:hamming:158"
+        },
+        {
+          "name": "pair_similarity",
+          "kind": "symbol",
+          "start_line": 163,
+          "end_line": 163,
+          "anchor": "crates/safedupes-core/src/perceptual.rs:pair_similarity:163"
+        },
+        {
+          "name": "gradient_image",
+          "kind": "symbol",
+          "start_line": 172,
+          "end_line": 172,
+          "anchor": "crates/safedupes-core/src/perceptual.rs:gradient_image:172"
+        },
+        {
+          "name": "identical_images_have_identical_hashes",
+          "kind": "symbol",
+          "start_line": 190,
+          "end_line": 190,
+          "anchor": "crates/safedupes-core/src/perceptual.rs:identical_images_have_identical_hashes:190"
+        },
+        {
+          "name": "resized_recompressed_stays_similar",
+          "kind": "symbol",
+          "start_line": 198,
+          "end_line": 198,
+          "anchor": "crates/safedupes-core/src/perceptual.rs:resized_recompressed_stays_similar:198"
+        },
+        {
+          "name": "unrelated_images_differ",
+          "kind": "symbol",
+          "start_line": 208,
+          "end_line": 208,
+          "anchor": "crates/safedupes-core/src/perceptual.rs:unrelated_images_differ:208"
+        },
+        {
+          "name": "dct_roundtrip_low_freq",
+          "kind": "symbol",
+          "start_line": 237,
+          "end_line": 237,
+          "anchor": "crates/safedupes-core/src/perceptual.rs:dct_roundtrip_low_freq:237"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/quarantine.rs",
+      "language": "rust",
+      "lines": 327,
+      "symbols": [
+        {
+          "name": "generate_quarantine_path",
+          "kind": "symbol",
+          "start_line": 25,
+          "end_line": 25,
+          "anchor": "crates/safedupes-core/src/quarantine.rs:generate_quarantine_path:25"
+        },
+        {
+          "name": "uuid_like",
+          "kind": "symbol",
+          "start_line": 45,
+          "end_line": 45,
+          "anchor": "crates/safedupes-core/src/quarantine.rs:uuid_like:45"
+        },
+        {
+          "name": "quarantine_file",
+          "kind": "symbol",
+          "start_line": 63,
+          "end_line": 63,
+          "anchor": "crates/safedupes-core/src/quarantine.rs:quarantine_file:63"
+        },
+        {
+          "name": "move_without_overwrite",
+          "kind": "symbol",
+          "start_line": 135,
+          "end_line": 135,
+          "anchor": "crates/safedupes-core/src/quarantine.rs:move_without_overwrite:135"
+        },
+        {
+          "name": "copy_verified_without_overwrite",
+          "kind": "symbol",
+          "start_line": 170,
+          "end_line": 170,
+          "anchor": "crates/safedupes-core/src/quarantine.rs:copy_verified_without_overwrite:170"
+        },
+        {
+          "name": "workdir",
+          "kind": "symbol",
+          "start_line": 242,
+          "end_line": 242,
+          "anchor": "crates/safedupes-core/src/quarantine.rs:workdir:242"
+        },
+        {
+          "name": "quarantine_moves_and_records",
+          "kind": "symbol",
+          "start_line": 250,
+          "end_line": 250,
+          "anchor": "crates/safedupes-core/src/quarantine.rs:quarantine_moves_and_records:250"
+        },
+        {
+          "name": "quarantine_refuses_changed_file",
+          "kind": "symbol",
+          "start_line": 282,
+          "end_line": 282,
+          "anchor": "crates/safedupes-core/src/quarantine.rs:quarantine_refuses_changed_file:282"
+        },
+        {
+          "name": "quarantine_never_overwrites_existing_destination",
+          "kind": "symbol",
+          "start_line": 300,
+          "end_line": 300,
+          "anchor": "crates/safedupes-core/src/quarantine.rs:quarantine_never_overwrites_existing_destination:300"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/recommend.rs",
+      "language": "rust",
+      "lines": 148,
+      "symbols": [
+        {
+          "name": "score_filename",
+          "kind": "symbol",
+          "start_line": 14,
+          "end_line": 14,
+          "anchor": "crates/safedupes-core/src/recommend.rs:score_filename:14"
+        },
+        {
+          "name": "score_path_depth",
+          "kind": "symbol",
+          "start_line": 34,
+          "end_line": 34,
+          "anchor": "crates/safedupes-core/src/recommend.rs:score_path_depth:34"
+        },
+        {
+          "name": "score_location",
+          "kind": "symbol",
+          "start_line": 40,
+          "end_line": 40,
+          "anchor": "crates/safedupes-core/src/recommend.rs:score_location:40"
+        },
+        {
+          "name": "recommend_keeper",
+          "kind": "symbol",
+          "start_line": 59,
+          "end_line": 59,
+          "anchor": "crates/safedupes-core/src/recommend.rs:recommend_keeper:59"
+        },
+        {
+          "name": "rec",
+          "kind": "symbol",
+          "start_line": 116,
+          "end_line": 116,
+          "anchor": "crates/safedupes-core/src/recommend.rs:rec:116"
+        },
+        {
+          "name": "copy_names_are_penalized",
+          "kind": "symbol",
+          "start_line": 132,
+          "end_line": 132,
+          "anchor": "crates/safedupes-core/src/recommend.rs:copy_names_are_penalized:132"
+        },
+        {
+          "name": "shallow_and_old_win",
+          "kind": "symbol",
+          "start_line": 139,
+          "end_line": 139,
+          "anchor": "crates/safedupes-core/src/recommend.rs:shallow_and_old_win:139"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/scanner.rs",
+      "language": "rust",
+      "lines": 476,
+      "symbols": [
+        {
+          "name": "Progress",
+          "kind": "symbol",
+          "start_line": 26,
+          "end_line": 26,
+          "anchor": "crates/safedupes-core/src/scanner.rs:Progress:26"
+        },
+        {
+          "name": "Progress",
+          "kind": "symbol",
+          "start_line": 34,
+          "end_line": 34,
+          "anchor": "crates/safedupes-core/src/scanner.rs:Progress:34"
+        },
+        {
+          "name": "new",
+          "kind": "symbol",
+          "start_line": 35,
+          "end_line": 35,
+          "anchor": "crates/safedupes-core/src/scanner.rs:new:35"
+        },
+        {
+          "name": "is_cancelled",
+          "kind": "symbol",
+          "start_line": 39,
+          "end_line": 39,
+          "anchor": "crates/safedupes-core/src/scanner.rs:is_cancelled:39"
+        },
+        {
+          "name": "snapshot",
+          "kind": "symbol",
+          "start_line": 43,
+          "end_line": 43,
+          "anchor": "crates/safedupes-core/src/scanner.rs:snapshot:43"
+        },
+        {
+          "name": "ProgressSnapshot",
+          "kind": "symbol",
+          "start_line": 60,
+          "end_line": 60,
+          "anchor": "crates/safedupes-core/src/scanner.rs:ProgressSnapshot:60"
+        },
+        {
+          "name": "glob_match",
+          "kind": "symbol",
+          "start_line": 70,
+          "end_line": 70,
+          "anchor": "crates/safedupes-core/src/scanner.rs:glob_match:70"
+        },
+        {
+          "name": "glob_here",
+          "kind": "symbol",
+          "start_line": 76,
+          "end_line": 76,
+          "anchor": "crates/safedupes-core/src/scanner.rs:glob_here:76"
+        },
+        {
+          "name": "glob_match_any",
+          "kind": "symbol",
+          "start_line": 95,
+          "end_line": 95,
+          "anchor": "crates/safedupes-core/src/scanner.rs:glob_match_any:95"
+        },
+        {
+          "name": "normalize_root",
+          "kind": "symbol",
+          "start_line": 100,
+          "end_line": 100,
+          "anchor": "crates/safedupes-core/src/scanner.rs:normalize_root:100"
+        },
+        {
+          "name": "detect_overlapping_roots",
+          "kind": "symbol",
+          "start_line": 110,
+          "end_line": 110,
+          "anchor": "crates/safedupes-core/src/scanner.rs:detect_overlapping_roots:110"
+        },
+        {
+          "name": "scan_directory",
+          "kind": "symbol",
+          "start_line": 124,
+          "end_line": 124,
+          "anchor": "crates/safedupes-core/src/scanner.rs:scan_directory:124"
+        },
+        {
+          "name": "mtime_of",
+          "kind": "symbol",
+          "start_line": 205,
+          "end_line": 205,
+          "anchor": "crates/safedupes-core/src/scanner.rs:mtime_of:205"
+        },
+        {
+          "name": "mtime_of",
+          "kind": "symbol",
+          "start_line": 211,
+          "end_line": 211,
+          "anchor": "crates/safedupes-core/src/scanner.rs:mtime_of:211"
+        },
+        {
+          "name": "scan_roots",
+          "kind": "symbol",
+          "start_line": 225,
+          "end_line": 225,
+          "anchor": "crates/safedupes-core/src/scanner.rs:scan_roots:225"
+        },
+        {
+          "name": "hash_records",
+          "kind": "symbol",
+          "start_line": 301,
+          "end_line": 301,
+          "anchor": "crates/safedupes-core/src/scanner.rs:hash_records:301"
+        },
+        {
+          "name": "is_image_path",
+          "kind": "symbol",
+          "start_line": 397,
+          "end_line": 397,
+          "anchor": "crates/safedupes-core/src/scanner.rs:is_image_path:397"
+        },
+        {
+          "name": "fixture",
+          "kind": "symbol",
+          "start_line": 408,
+          "end_line": 408,
+          "anchor": "crates/safedupes-core/src/scanner.rs:fixture:408"
+        },
+        {
+          "name": "glob_matches_basenames",
+          "kind": "symbol",
+          "start_line": 416,
+          "end_line": 416,
+          "anchor": "crates/safedupes-core/src/scanner.rs:glob_matches_basenames:416"
+        },
+        {
+          "name": "overlapping_roots_detected",
+          "kind": "symbol",
+          "start_line": 424,
+          "end_line": 424,
+          "anchor": "crates/safedupes-core/src/scanner.rs:overlapping_roots_detected:424"
+        },
+        {
+          "name": "scan_respects_exclusions_and_symlinks",
+          "kind": "symbol",
+          "start_line": 434,
+          "end_line": 434,
+          "anchor": "crates/safedupes-core/src/scanner.rs:scan_respects_exclusions_and_symlinks:434"
+        },
+        {
+          "name": "scan_pipeline_finds_duplicates_and_sets_sha256",
+          "kind": "symbol",
+          "start_line": 455,
+          "end_line": 455,
+          "anchor": "crates/safedupes-core/src/scanner.rs:scan_pipeline_finds_duplicates_and_sets_sha256:455"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/similar.rs",
+      "language": "rust",
+      "lines": 305,
+      "symbols": [
+        {
+          "name": "BkNode",
+          "kind": "symbol",
+          "start_line": 15,
+          "end_line": 15,
+          "anchor": "crates/safedupes-core/src/similar.rs:BkNode:15"
+        },
+        {
+          "name": "BkNode",
+          "kind": "symbol",
+          "start_line": 21,
+          "end_line": 21,
+          "anchor": "crates/safedupes-core/src/similar.rs:BkNode:21"
+        },
+        {
+          "name": "new",
+          "kind": "symbol",
+          "start_line": 22,
+          "end_line": 22,
+          "anchor": "crates/safedupes-core/src/similar.rs:new:22"
+        },
+        {
+          "name": "BkTree",
+          "kind": "symbol",
+          "start_line": 32,
+          "end_line": 32,
+          "anchor": "crates/safedupes-core/src/similar.rs:BkTree:32"
+        },
+        {
+          "name": "BkTree",
+          "kind": "symbol",
+          "start_line": 36,
+          "end_line": 36,
+          "anchor": "crates/safedupes-core/src/similar.rs:BkTree:36"
+        },
+        {
+          "name": "new",
+          "kind": "symbol",
+          "start_line": 37,
+          "end_line": 37,
+          "anchor": "crates/safedupes-core/src/similar.rs:new:37"
+        },
+        {
+          "name": "insert",
+          "kind": "symbol",
+          "start_line": 41,
+          "end_line": 41,
+          "anchor": "crates/safedupes-core/src/similar.rs:insert:41"
+        },
+        {
+          "name": "insert_under",
+          "kind": "symbol",
+          "start_line": 52,
+          "end_line": 52,
+          "anchor": "crates/safedupes-core/src/similar.rs:insert_under:52"
+        },
+        {
+          "name": "query",
+          "kind": "symbol",
+          "start_line": 63,
+          "end_line": 63,
+          "anchor": "crates/safedupes-core/src/similar.rs:query:63"
+        },
+        {
+          "name": "query_under",
+          "kind": "symbol",
+          "start_line": 71,
+          "end_line": 71,
+          "anchor": "crates/safedupes-core/src/similar.rs:query_under:71"
+        },
+        {
+          "name": "Uf",
+          "kind": "symbol",
+          "start_line": 85,
+          "end_line": 85,
+          "anchor": "crates/safedupes-core/src/similar.rs:Uf:85"
+        },
+        {
+          "name": "Uf",
+          "kind": "symbol",
+          "start_line": 89,
+          "end_line": 89,
+          "anchor": "crates/safedupes-core/src/similar.rs:Uf:89"
+        },
+        {
+          "name": "new",
+          "kind": "symbol",
+          "start_line": 90,
+          "end_line": 90,
+          "anchor": "crates/safedupes-core/src/similar.rs:new:90"
+        },
+        {
+          "name": "find",
+          "kind": "symbol",
+          "start_line": 96,
+          "end_line": 96,
+          "anchor": "crates/safedupes-core/src/similar.rs:find:96"
+        },
+        {
+          "name": "union",
+          "kind": "symbol",
+          "start_line": 104,
+          "end_line": 104,
+          "anchor": "crates/safedupes-core/src/similar.rs:union:104"
+        },
+        {
+          "name": "find_similar_groups",
+          "kind": "symbol",
+          "start_line": 115,
+          "end_line": 115,
+          "anchor": "crates/safedupes-core/src/similar.rs:find_similar_groups:115"
+        },
+        {
+          "name": "rec",
+          "kind": "symbol",
+          "start_line": 215,
+          "end_line": 215,
+          "anchor": "crates/safedupes-core/src/similar.rs:rec:215"
+        },
+        {
+          "name": "gradient",
+          "kind": "symbol",
+          "start_line": 235,
+          "end_line": 235,
+          "anchor": "crates/safedupes-core/src/similar.rs:gradient:235"
+        },
+        {
+          "name": "resized_variant_clusters_with_original",
+          "kind": "symbol",
+          "start_line": 252,
+          "end_line": 252,
+          "anchor": "crates/safedupes-core/src/similar.rs:resized_variant_clusters_with_original:252"
+        },
+        {
+          "name": "unrelated_images_stay_apart",
+          "kind": "symbol",
+          "start_line": 269,
+          "end_line": 269,
+          "anchor": "crates/safedupes-core/src/similar.rs:unrelated_images_stay_apart:269"
+        },
+        {
+          "name": "byte_identical_pairs_do_not_start_similar_groups",
+          "kind": "symbol",
+          "start_line": 295,
+          "end_line": 295,
+          "anchor": "crates/safedupes-core/src/similar.rs:byte_identical_pairs_do_not_start_similar_groups:295"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "crates/safedupes-core/src/snapshot.rs",
+      "language": "rust",
+      "lines": 181,
+      "symbols": [
+        {
+          "name": "Snapshot",
+          "kind": "symbol",
+          "start_line": 13,
+          "end_line": 13,
+          "anchor": "crates/safedupes-core/src/snapshot.rs:Snapshot:13"
+        },
+        {
+          "name": "save_snapshot",
+          "kind": "symbol",
+          "start_line": 24,
+          "end_line": 24,
+          "anchor": "crates/safedupes-core/src/snapshot.rs:save_snapshot:24"
+        },
+        {
+          "name": "load_snapshot",
+          "kind": "symbol",
+          "start_line": 70,
+          "end_line": 70,
+          "anchor": "crates/safedupes-core/src/snapshot.rs:load_snapshot:70"
+        },
+        {
+          "name": "from_scan",
+          "kind": "symbol",
+          "start_line": 79,
+          "end_line": 79,
+          "anchor": "crates/safedupes-core/src/snapshot.rs:from_scan:79"
+        },
+        {
+          "name": "Delta",
+          "kind": "symbol",
+          "start_line": 103,
+          "end_line": 103,
+          "anchor": "crates/safedupes-core/src/snapshot.rs:Delta:103"
+        },
+        {
+          "name": "delta",
+          "kind": "symbol",
+          "start_line": 113,
+          "end_line": 113,
+          "anchor": "crates/safedupes-core/src/snapshot.rs:delta:113"
+        },
+        {
+          "name": "default_root",
+          "kind": "symbol",
+          "start_line": 135,
+          "end_line": 135,
+          "anchor": "crates/safedupes-core/src/snapshot.rs:default_root:135"
+        },
+        {
+          "name": "snapshot_roundtrip_and_delta",
+          "kind": "symbol",
+          "start_line": 144,
+          "end_line": 144,
+          "anchor": "crates/safedupes-core/src/snapshot.rs:snapshot_roundtrip_and_delta:144"
+        }
+      ],
+      "imports": []
+    },
+    {
+      "path": "scripts/benchmark.py",
+      "language": "python",
+      "lines": 131,
+      "symbols": [
+        {
+          "name": "build_fixture",
+          "kind": "function",
+          "start_line": 32,
+          "end_line": 59,
+          "anchor": "scripts/benchmark.py:build_fixture:32-59"
+        },
+        {
+          "name": "time_rust",
+          "kind": "function",
+          "start_line": 62,
+          "end_line": 69,
+          "anchor": "scripts/benchmark.py:time_rust:62-69"
+        },
+        {
+          "name": "time_python",
+          "kind": "function",
+          "start_line": 72,
+          "end_line": 93,
+          "anchor": "scripts/benchmark.py:time_python:72-93"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "start_line": 96,
+          "end_line": 127,
+          "anchor": "scripts/benchmark.py:main:96-127"
+        }
+      ],
+      "imports": [
+        "__future__",
+        "argparse",
+        "hashlib",
+        "os",
+        "pathlib",
+        "random",
+        "shutil",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "time"
+      ]
+    },
+    {
+      "path": "scripts/release_smoke.py",
+      "language": "python",
+      "lines": 170,
+      "symbols": [
+        {
+          "name": "run",
+          "kind": "function",
+          "start_line": 24,
+          "end_line": 39,
+          "anchor": "scripts/release_smoke.py:run:24-39"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "start_line": 42,
+          "end_line": 147,
+          "anchor": "scripts/release_smoke.py:main:42-147"
+        },
+        {
+          "name": "_records",
+          "kind": "function",
+          "start_line": 150,
+          "end_line": 166,
+          "anchor": "scripts/release_smoke.py:_records:150-166"
+        }
+      ],
+      "imports": [
+        "__future__",
+        "argparse",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "shutil",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "uuid"
+      ]
+    }
+  ],
+  "edges": []
+}

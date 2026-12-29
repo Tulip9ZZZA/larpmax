@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run unittest seam suite
+        run: python3 -m unittest tests/test_larpmax.py -v
+
+      - name: Run Mayer de-slop self-test and demo check
+        run: |
+          node scripts/deslop_scan.mjs --self-test
+          node scripts/deslop_scan.mjs examples/demo-module/scene.html
+          node scripts/deslop_scan.mjs examples/safedupes-level1-paper/scene.html
+
+      - name: Run citation verifier and 20-case Feynman pre-check eval
+        run: |
+          python3 scripts/verify_citations.py \
+            --truth examples/demo-module/module_truth.json \
+            --files examples/demo-module/scene.html examples/demo-module/architecture.svg \
+            --eval-feynman
+          python3 scripts/verify_citations.py \
+            --truth examples/external-motion-craft/module_truth.json \
+            --files examples/external-motion-craft/architecture.svg
+          python3 scripts/verify_citations.py \
+            --truth examples/safedupes-level1-paper/module_truth.json \
+            --files examples/safedupes-level1-paper/scene.html examples/safedupes-level1-paper/architecture.svg examples/safedupes-level1-paper/study-lab.html

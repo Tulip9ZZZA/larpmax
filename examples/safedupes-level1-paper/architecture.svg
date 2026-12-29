@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#0B0F17"/>
+  <text x="80" y="96" fill="#F1F5F9" font-family="Inter, system-ui, sans-serif" font-size="38" font-weight="700">SafeDupes Level 1: Foundation &amp; Core Contracts</text>
+  <text x="80" y="138" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="20">Deep-module boundary: CLI and GUI consume only safedupes-core public types</text>
+  <line x1="80" y1="168" x2="1520" y2="168" stroke="#1E293B" stroke-width="1"/>
+
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <g>
+    <rect x="100" y="250" width="380" height="150" rx="14" fill="#131B2B" stroke="#38BDF8" stroke-width="2"/>
+    <text x="130" y="305" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="26" font-weight="700">1. Config &amp; Safety Rails</text>
+    <text x="130" y="342" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="16">crates/safedupes-core/src/config.rs:Config:56</text>
+    <text x="130" y="372" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="15">crates/safedupes-core/src/config.rs:data_dir:108</text>
+  </g>
+
+  <g>
+    <rect x="610" y="250" width="380" height="150" rx="14" fill="#131B2B" stroke="#38BDF8" stroke-width="2"/>
+    <text x="640" y="305" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="26" font-weight="700">2. FileRecord Identity</text>
+    <text x="640" y="342" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="16">crates/safedupes-core/src/models.rs:FileRecord:10</text>
+    <text x="640" y="372" fill="#94A3B8" font-family="Inter, sans-serif" font-size="17">dev + inode + is_hardlink prevent false dupes</text>
+  </g>
+
+  <g>
+    <rect x="1120" y="250" width="380" height="150" rx="14" fill="#131B2B" stroke="#38BDF8" stroke-width="2"/>
+    <text x="1150" y="305" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="26" font-weight="700">3. DuplicateGroup JSON</text>
+    <text x="1150" y="342" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="15">crates/safedupes-core/src/models.rs:DuplicateGroup:68</text>
+    <text x="1150" y="372" fill="#94A3B8" font-family="Inter, sans-serif" font-size="17">keeper_index + keeper_reason + reclaimable_bytes</text>
+  </g>
+
+  <g>
+    <rect x="330" y="540" width="420" height="150" rx="14" fill="#131B2B" stroke="#38BDF8" stroke-width="2"/>
+    <text x="360" y="595" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="26" font-weight="700">4. Typed CoreError</text>
+    <text x="360" y="632" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="16">crates/safedupes-core/src/errors.rs:CoreError:9</text>
+    <text x="360" y="662" fill="#94A3B8" font-family="Inter, sans-serif" font-size="17">FileChanged blocks TOCTOU races before moves</text>
+  </g>
+
+  <g>
+    <rect x="870" y="540" width="420" height="150" rx="14" fill="#131B2B" stroke="#38BDF8" stroke-width="2"/>
+    <text x="900" y="595" fill="#F1F5F9" font-family="Inter, sans-serif" font-size="26" font-weight="700">5. Atomic Progress Handle</text>
+    <text x="900" y="632" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="16">crates/safedupes-core/src/scanner.rs:Progress:26</text>
+    <text x="900" y="662" fill="#94A3B8" font-family="Inter, sans-serif" font-size="17">AtomicU64 counters + AtomicBool cancel flag</text>
+  </g>
+
+  <path d="M 480 325 L 600 325" stroke="#38BDF8" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+  <path d="M 990 325 L 1110 325" stroke="#38BDF8" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+  <path d="M 800 400 L 560 530" stroke="#38BDF8" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+  <path d="M 1280 400 L 1080 530" stroke="#38BDF8" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+</svg>

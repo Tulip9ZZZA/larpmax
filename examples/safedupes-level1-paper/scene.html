@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en" data-style="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeDupes Level 1 (12 min, Paper): Foundation & Contracts</title>
+<style>
+  :root, :root[data-style="obsidian"] {
+    --bg: #07090F; --surface: #0D1320; --surface-2: #151E30;
+    --ink: #F8FAFC; --muted: #8B9BB4; --accent: #00E5FF;
+    --accent-soft: rgba(0, 229, 255, 0.14); --border: rgba(148, 163, 184, 0.22);
+    --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  :root[data-style="paper"] {
+    --bg: #F7F6F3; --surface: #FFFFFF; --surface-2: #EFECE6;
+    --ink: #1A1A1A; --muted: #5C5C57; --accent: #D9480F;
+    --accent-soft: rgba(217, 72, 15, 0.10); --border: rgba(26, 26, 26, 0.22);
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  :root[data-style="chalk"] {
+    --bg: #1A2B24; --surface: #21352D; --surface-2: #15231D;
+    --ink: #F3F4F6; --muted: #9CAFA6; --accent: #FDE68A;
+    --accent-soft: rgba(253, 230, 138, 0.14); --border: rgba(243, 244, 246, 0.22);
+    --font-sans: "STIX Two Text", "Lora", Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+    width: 100vw; height: 100vh; overflow: hidden; display: flex; flex-direction: column;
+  }
+  .stage {
+    flex: 1; display: grid; grid-template-rows: auto 1fr auto;
+    padding: 36px 56px 28px; gap: 22px; max-width: 1920px; width: 100%; margin: 0 auto;
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1px solid var(--border); padding-bottom: 12px;
+  }
+  .module-title { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+  .focus-pill {
+    font-family: var(--font-mono); font-size: 20px; color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .main-grid {
+    display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 36px; align-items: center; min-height: 0;
+  }
+  .diagram-wrap {
+    height: 100%; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  svg.flow-svg { width: 100%; height: auto; max-height: 470px; display: block; overflow: visible; }
+  .node-box { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
+  .node-group.active .node-box { stroke: var(--accent); stroke-width: 3.5; fill: var(--accent-soft); }
+  .node-title { fill: var(--ink); font-family: var(--font-sans); font-size: 21px; font-weight: 700; }
+  .node-sub { fill: var(--muted); font-family: var(--font-mono); font-size: 14px; }
+  .edge-base { stroke: var(--border); stroke-width: 2; fill: none; opacity: 0.35; }
+  .edge-active { stroke: var(--accent); stroke-width: 3.5; fill: none; }
+  .packet-dot { fill: var(--accent); }
+
+  /* De-slopped Code Lens: hairline frame, kinetic line stagger + focal rail */
+  .code-col { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+  .code-anchor { font-family: var(--font-mono); font-size: 17px; color: var(--accent); }
+  .code-lens {
+    font-family: var(--font-mono); font-size: 17px; line-height: 1.6;
+    background: var(--surface); border-left: 2px solid var(--border); padding: 14px 0;
+  }
+  .code-line {
+    display: flex; padding: 3px 16px; border-left: 4px solid transparent;
+    color: var(--muted); white-space: pre; will-change: transform, opacity;
+  }
+  .code-line.highlight {
+    background: var(--accent-soft); border-left-color: var(--accent);
+    color: var(--ink); font-weight: 600;
+  }
+  .ln { width: 44px; flex-shrink: 0; color: var(--muted); }
+  .callout {
+    font-size: 22px; font-weight: 600; color: var(--ink); line-height: 1.38;
+    padding-left: 14px; border-left: 3px solid var(--accent);
+  }
+
+  /* Timed transcript-synced auto-caption bar (clean, zero box-shadow bloat) */
+  .caption-zone {
+    min-height: 62px; display: flex; align-items: center; justify-content: center;
+    border-top: 1px solid var(--border); padding-top: 14px;
+  }
+  .caption-text {
+    font-size: 26px; font-weight: 600; color: var(--ink); text-align: center;
+    letter-spacing: -0.01em; will-change: transform, opacity;
+  }
+  .caption-text .hi { color: var(--accent); }
+
+  .controls {
+    display: flex; align-items: center; gap: 12px; padding: 10px 56px;
+    background: var(--surface); border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 14px;
+  }
+  body.render-mode .controls { display: none; }
+  .controls button, .controls select {
+    background: transparent; color: var(--ink); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 12px; font-family: var(--font-mono); font-size: 14px; cursor: pointer;
+  }
+  .controls input[type="range"] { flex: 1; accent-color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="header">
+      <div class="module-title" id="modTitle">SafeDupes Level 1: Foundation &amp; Contracts</div>
+      <div class="focus-pill" id="focusLabel">PDF Extract</div>
+    </div>
+
+    <div class="main-grid">
+      <div class="diagram-wrap">
+        <svg class="flow-svg" id="flowSvg" viewBox="0 0 820 430" role="img" aria-label="Architecture flow">
+          <g id="camGroup"></g>
+        </svg>
+      </div>
+
+      <div class="code-col">
+        <div class="code-anchor" id="codeAnchor"></div>
+        <div class="code-lens" id="codeLens"></div>
+        <div class="callout" id="calloutText"></div>
+      </div>
+    </div>
+
+    <div class="caption-zone">
+      <div class="caption-text" id="captionText"></div>
+    </div>
+  </div>
+
+  <div class="controls" aria-label="Player controls">
+    <button id="playBtn" type="button">Play</button>
+    <input id="scrubber" type="range" min="0" max="83.5" step="0.05" value="0" aria-label="Timeline">
+    <span id="timeLabel">0.0s</span>
+    <label style="font-size:12px;color:var(--muted);cursor:pointer;border:1px solid var(--border);padding:4px 8px;border-radius:4px;">Load VO MP3<input id="voFile" type="file" accept="audio/*" style="display:none"/></label>
+  <select id="beatJump" aria-label="Jump to beat" style="background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:4px;padding:4px 6px;font-size:12px;max-width:190px;"></select>
+  <audio id="voAudio" preload="auto"></audio>
+  <select id="styleSelect" aria-label="Style">
+      <option value="obsidian">Obsidian</option>
+      <option value="paper">Paper</option>
+      <option value="chalk">Chalk</option>
+    </select>
+  </div>
+
+<script>
+const easeOutExpo = (x) => (x >= 1 ? 1 : x <= 0 ? 0 : 1 - Math.pow(2, -10 * x));
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+
+const MODULE_DATA = {
+  "title": "SafeDupes Level 1: Foundation & Contracts",
+  "nodes": [
+    {
+      "id": "cfg",
+      "x": 30,
+      "y": 45,
+      "w": 220,
+      "h": 112,
+      "title": "Config Rails",
+      "sub": "config.rs"
+    },
+    {
+      "id": "rec",
+      "x": 300,
+      "y": 45,
+      "w": 220,
+      "h": 112,
+      "title": "FileRecord",
+      "sub": "models.rs"
+    },
+    {
+      "id": "grp",
+      "x": 570,
+      "y": 45,
+      "w": 220,
+      "h": 112,
+      "title": "DuplicateGroup",
+      "sub": "models.rs"
+    },
+    {
+      "id": "err",
+      "x": 435,
+      "y": 260,
+      "w": 230,
+      "h": 112,
+      "title": "CoreError",
+      "sub": "errors.rs"
+    },
+    {
+      "id": "prg",
+      "x": 145,
+      "y": 260,
+      "w": 230,
+      "h": 112,
+      "title": "Progress",
+      "sub": "scanner.rs"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "cfg",
+      "to": "rec"
+    },
+    {
+      "id": "e2",
+      "from": "rec",
+      "to": "grp"
+    },
+    {
+      "id": "e3",
+      "from": "grp",
+      "to": "err"
+    },
+    {
+      "id": "e4",
+      "from": "err",
+      "to": "prg"
+    }
+  ],
+  "beats": [
+    {
+      "start": 0.0,
+      "end": 58.0,
+      "focus": "1. Deep-Module Boundary",
+      "activeNode": "cfg",
+      "activeEdge": null,
+      "anchor": "crates/safedupes-core/src/config.rs:Config:56",
+      "highlightLine": 56,
+      "code": [
+        [
+          24,
+          "// crates/safedupes-core/src/lib.rs"
+        ],
+        [
+          25,
+          "pub use config::{Config, HashAlgorithm};"
+        ],
+        [
+          26,
+          "pub use errors::{CoreError, CoreResult};"
+        ],
+        [
+          27,
+          "pub use models::{DuplicateGroup, FileRecord};"
+        ],
+        [
+          31,
+          "pub use scanner::{Progress, ProgressSnapshot};"
+        ]
+      ],
+      "callout": "CLI and desktop app never touch disk directly; all logic lives in safedupes-core.",
+      "captions": [
+        {
+          "s": 0.0,
+          "e": 14.5,
+          "text": "Welcome to SafeDupes Level 1: Foundation.",
+          "hi": "Foundation"
+        },
+        {
+          "s": 14.5,
+          "e": 29.0,
+          "text": "Three crates: core, cli, and desktop app.",
+          "hi": "Three crates"
+        },
+        {
+          "s": 29.0,
+          "e": 44.0,
+          "text": "Surfaces import only lib.rs public exports.",
+          "hi": "lib.rs"
+        },
+        {
+          "s": 44.0,
+          "e": 58.0,
+          "text": "Fix a safety rule once; both surfaces inherit it.",
+          "hi": "fix it once"
+        }
+      ]
+    },
+    {
+      "start": 58.0,
+      "end": 112.0,
+      "focus": "2. HashAlgorithm & 1 MiB Buffer",
+      "activeNode": "cfg",
+      "activeEdge": "e1",
+      "anchor": "crates/safedupes-core/src/config.rs:HashAlgorithm:9",
+      "highlightLine": 11,
+      "code": [
+        [
+          9,
+          "pub enum HashAlgorithm {"
+        ],
+        [
+          11,
+          "  Blake3, // fast SIMD default"
+        ],
+        [
+          13,
+          "  Sha256, // manifest compatibility"
+        ],
+        [
+          14,
+          "}"
+        ],
+        [
+          26,
+          "pub const DEFAULT_CHUNK_SIZE: usize = 1024 * 1024;"
+        ]
+      ],
+      "callout": "BLAKE3 saturates SIMD cores while 1 MiB chunks cap RAM on 50 GB files.",
+      "captions": [
+        {
+          "s": 58.0,
+          "e": 72.0,
+          "text": "HashAlgorithm offers Blake3 and Sha256.",
+          "hi": "Blake3"
+        },
+        {
+          "s": 72.0,
+          "e": 86.0,
+          "text": "BLAKE3 saturates multi-core CPUs via SIMD.",
+          "hi": "SIMD"
+        },
+        {
+          "s": 86.0,
+          "e": 99.0,
+          "text": "DEFAULT_CHUNK_SIZE locks reads to 1 MiB.",
+          "hi": "1 MiB"
+        },
+        {
+          "s": 99.0,
+          "e": 112.0,
+          "text": "A 50 GB video uses the same RAM as a text file.",
+          "hi": "same RAM"
+        }
+      ]
+    },
+    {
+      "start": 112.0,
+      "end": 166.0,
+      "focus": "3. Excludes & Protected Paths",
+      "activeNode": "cfg",
+      "activeEdge": "e1",
+      "anchor": "crates/safedupes-core/src/config.rs:Config:56",
+      "highlightLine": 32,
+      "code": [
+        [
+          29,
+          "pub const DEFAULT_EXCLUDES: &[&str] ="
+        ],
+        [
+          29,
+          "  &[\"@*\", \"*.tmp\", \"Thumbs.db\", \".DS_Store\"];"
+        ],
+        [
+          32,
+          "pub const PROTECTED_PATHS: &[&str] = &["
+        ],
+        [
+          36,
+          "  \"/etc\", \"/usr\", \"/var/lib\","
+        ],
+        [
+          47,
+          "  \"C:\\Windows\", \"C:\\Program Files\"];"
+        ]
+      ],
+      "callout": "OS junk is pruned early; system roots are hard-blocked from cleanup rules.",
+      "captions": [
+        {
+          "s": 112.0,
+          "e": 126.0,
+          "text": "DEFAULT_EXCLUDES prunes OS junk early.",
+          "hi": "DEFAULT_EXCLUDES"
+        },
+        {
+          "s": 126.0,
+          "e": 140.0,
+          "text": "Skips Thumbs.db, .DS_Store, and @* NAS dirs.",
+          "hi": ".DS_Store"
+        },
+        {
+          "s": 140.0,
+          "e": 153.0,
+          "text": "PROTECTED_PATHS guards Unix and Windows roots.",
+          "hi": "PROTECTED_PATHS"
+        },
+        {
+          "s": 153.0,
+          "e": 166.0,
+          "text": "Cleaner refuses to touch protected paths.",
+          "hi": "refuses"
+        }
+      ]
+    },
+    {
+      "start": 166.0,
+      "end": 229.07,
+      "focus": "4. Safe Defaults & data_dir",
+      "activeNode": "cfg",
+      "activeEdge": "e1",
+      "anchor": "crates/safedupes-core/src/config.rs:data_dir:108",
+      "highlightLine": 109,
+      "code": [
+        [
+          95,
+          "follow_symlinks: false,"
+        ],
+        [
+          99,
+          "perceptual_max_bytes: 32 * 1024 * 1024,"
+        ],
+        [
+          108,
+          "pub fn data_dir() -> PathBuf {"
+        ],
+        [
+          109,
+          "  if let Ok(home) = env::var(\"SAFEDUPES_HOME\") {"
+        ],
+        [
+          110,
+          "    return PathBuf::from(home);"
+        ]
+      ],
+      "callout": "Symlinks stay off by default; SAFEDUPES_HOME isolates tests cleanly.",
+      "captions": [
+        {
+          "s": 166.0,
+          "e": 182.0,
+          "text": "follow_symlinks is false to stop loops.",
+          "hi": "follow_symlinks"
+        },
+        {
+          "s": 182.0,
+          "e": 198.0,
+          "text": "Perceptual hashing caps images at 32 MiB.",
+          "hi": "32 MiB"
+        },
+        {
+          "s": 198.0,
+          "e": 214.0,
+          "text": "data_dir checks SAFEDUPES_HOME, HOME, USERPROFILE.",
+          "hi": "SAFEDUPES_HOME"
+        },
+        {
+          "s": 214.0,
+          "e": 229.07,
+          "text": "One env var isolates quarantine during tests.",
+          "hi": "isolates"
+        }
+      ]
+    },
+    {
+      "start": 229.07,
+      "end": 292.0,
+      "focus": "5. FileRecord & Inode Identity",
+      "activeNode": "rec",
+      "activeEdge": "e2",
+      "anchor": "crates/safedupes-core/src/models.rs:FileRecord:10",
+      "highlightLine": 24,
+      "code": [
+        [
+          10,
+          "pub struct FileRecord {"
+        ],
+        [
+          12,
+          "  pub path: String, pub size: u64,"
+        ],
+        [
+          19,
+          "  pub dev: u64, pub inode: u64,"
+        ],
+        [
+          24,
+          "  pub is_hardlink: bool,"
+        ],
+        [
+          27,
+          "  pub digest: Option<String>,"
+        ]
+      ],
+      "callout": "Two hardlinks share one physical block; dev+inode stops fake reclaimable bytes.",
+      "captions": [
+        {
+          "s": 229.07,
+          "e": 245.0,
+          "text": "models.rs fields are the public CLI JSON contract.",
+          "hi": "JSON contract"
+        },
+        {
+          "s": 245.0,
+          "e": 261.0,
+          "text": "FileRecord tracks path, size, mtime, dev, inode.",
+          "hi": "dev, inode"
+        },
+        {
+          "s": 261.0,
+          "e": 276.0,
+          "text": "Hardlinks point to one physical data block.",
+          "hi": "Hardlinks"
+        },
+        {
+          "s": 276.0,
+          "e": 292.0,
+          "text": "Deleting one hardlink frees zero bytes.",
+          "hi": "zero bytes"
+        }
+      ]
+    },
+    {
+      "start": 292.0,
+      "end": 352.0,
+      "focus": "6. PerceptualFingerprint (24B)",
+      "activeNode": "rec",
+      "activeEdge": "e2",
+      "anchor": "crates/safedupes-core/src/models.rs:PerceptualFingerprint:48",
+      "highlightLine": 48,
+      "code": [
+        [
+          47,
+          "#[derive(Debug, Clone, Copy, PartialEq, Eq)]"
+        ],
+        [
+          48,
+          "pub struct PerceptualFingerprint {"
+        ],
+        [
+          50,
+          "  pub ahash: u64, // 8x8 mean"
+        ],
+        [
+          52,
+          "  pub dhash: u64, // 9x8 gradient"
+        ],
+        [
+          54,
+          "  pub phash: u64, // 32x32 DCT"
+        ]
+      ],
+      "callout": "Three 64-bit hashes cost 24 bytes and compare via XOR + popcount.",
+      "captions": [
+        {
+          "s": 292.0,
+          "e": 307.0,
+          "text": "Optional fields use skip_serializing_if.",
+          "hi": "skip_serializing_if"
+        },
+        {
+          "s": 307.0,
+          "e": 322.0,
+          "text": "PerceptualFingerprint is a 24-byte Copy struct.",
+          "hi": "24-byte Copy"
+        },
+        {
+          "s": 322.0,
+          "e": 337.0,
+          "text": "Stores ahash, dhash, and 32x32 DCT phash.",
+          "hi": "ahash, dhash"
+        },
+        {
+          "s": 337.0,
+          "e": 352.0,
+          "text": "Visual similarity is fast XOR plus popcount.",
+          "hi": "XOR plus popcount"
+        }
+      ]
+    },
+    {
+      "start": 352.0,
+      "end": 410.0,
+      "focus": "7. DuplicateGroup & Keepers",
+      "activeNode": "grp",
+      "activeEdge": "e3",
+      "anchor": "crates/safedupes-core/src/models.rs:DuplicateGroup:68",
+      "highlightLine": 75,
+      "code": [
+        [
+          68,
+          "pub struct DuplicateGroup {"
+        ],
+        [
+          70,
+          "  pub digest: String, pub size: u64,"
+        ],
+        [
+          75,
+          "  pub keeper_index: usize,"
+        ],
+        [
+          77,
+          "  pub keeper_reason: String,"
+        ],
+        [
+          79,
+          "  pub reclaimable_bytes: u64,"
+        ]
+      ],
+      "callout": "Explainable keeper_reason is baked directly into the data model.",
+      "captions": [
+        {
+          "s": 352.0,
+          "e": 367.0,
+          "text": "DuplicateGroup holds byte-identical matches.",
+          "hi": "DuplicateGroup"
+        },
+        {
+          "s": 367.0,
+          "e": 382.0,
+          "text": "Embeds keeper_index and keeper_reason.",
+          "hi": "keeper_reason"
+        },
+        {
+          "s": 382.0,
+          "e": 396.0,
+          "text": "reclaimable_bytes sums non-keeper copies only.",
+          "hi": "reclaimable_bytes"
+        },
+        {
+          "s": 396.0,
+          "e": 410.0,
+          "text": "CLI and GUI never guess why a file is kept.",
+          "hi": "never guess"
+        }
+      ]
+    },
+    {
+      "start": 410.0,
+      "end": 467.04,
+      "focus": "8. Actions & Reclamation Models",
+      "activeNode": "grp",
+      "activeEdge": "e3",
+      "anchor": "crates/safedupes-core/src/models.rs:QuarantineAction:108",
+      "highlightLine": 108,
+      "code": [
+        [
+          95,
+          "pub struct ScanSummary { pub duration_ms: u128 }"
+        ],
+        [
+          108,
+          "pub struct QuarantineAction {"
+        ],
+        [
+          115,
+          "  pub status: MoveStatus, pub manifest_path: String,"
+        ],
+        [
+          124,
+          "pub struct RestoreAction { pub conflicts_detected: u32 }"
+        ],
+        [
+          147,
+          "pub enum FindingKind { LargeFile, BrokenSymlink }"
+        ]
+      ],
+      "callout": "Quarantine, restore, and hygiene suites share explicit serializable contracts.",
+      "captions": [
+        {
+          "s": 410.0,
+          "e": 424.0,
+          "text": "ScanSummary tracks counts and duration_ms.",
+          "hi": "ScanSummary"
+        },
+        {
+          "s": 424.0,
+          "e": 438.0,
+          "text": "QuarantineAction pairs with RestoreAction.",
+          "hi": "QuarantineAction"
+        },
+        {
+          "s": 438.0,
+          "e": 452.0,
+          "text": "RestoreAction counts restored files and conflicts.",
+          "hi": "conflicts"
+        },
+        {
+          "s": 452.0,
+          "e": 467.04,
+          "text": "FindingKind models large, old, and broken links.",
+          "hi": "FindingKind"
+        }
+      ]
+    },
+    {
+      "start": 467.04,
+      "end": 530.0,
+      "focus": "9. CoreError Hierarchy",
+      "activeNode": "err",
+      "activeEdge": "e4",
+      "anchor": "crates/safedupes-core/src/errors.rs:CoreError:9",
+      "highlightLine": 9,
+      "code": [
+        [
+          8,
+          "#[derive(Debug, thiserror::Error)]"
+        ],
+        [
+          9,
+          "pub enum CoreError {"
+        ],
+        [
+          11,
+          "  Scan { message: String, root: PathBuf },"
+        ],
+        [
+          14,
+          "  Hash { message: String, path: PathBuf },"
+        ],
+        [
+          45,
+          "pub type CoreResult<T> = Result<T, CoreError>;"
+        ]
+      ],
+      "callout": "Every CoreError variant carries its subject path for actionable diagnostics.",
+      "captions": [
+        {
+          "s": 467.04,
+          "e": 483.0,
+          "text": "errors.rs derives CoreError via thiserror.",
+          "hi": "CoreError"
+        },
+        {
+          "s": 483.0,
+          "e": 499.0,
+          "text": "Every variant carries its exact subject path.",
+          "hi": "subject path"
+        },
+        {
+          "s": 499.0,
+          "e": 514.0,
+          "text": "Ten variants isolate scan, hash, io, and restore.",
+          "hi": "Ten variants"
+        },
+        {
+          "s": 514.0,
+          "e": 530.0,
+          "text": "Io keeps #[source] so error chains stay intact.",
+          "hi": "#[source]"
+        }
+      ]
+    },
+    {
+      "start": 530.0,
+      "end": 596.0,
+      "focus": "10. TOCTOU FileChanged Guard",
+      "activeNode": "err",
+      "activeEdge": "e4",
+      "anchor": "crates/safedupes-core/src/errors.rs:CoreError:9",
+      "highlightLine": 17,
+      "code": [
+        [
+          16,
+          "#[error(\"file changed after scan: {path}\")]"
+        ],
+        [
+          17,
+          "FileChanged { path: PathBuf },"
+        ],
+        [
+          20,
+          "FileMissing { path: PathBuf },"
+        ],
+        [
+          35,
+          "#[error(\"cleaner guardrail tripped: {message}\")]"
+        ],
+        [
+          36,
+          "Guardrail { message: String },"
+        ]
+      ],
+      "callout": "Re-checks size and mtime before every move; aborts with FileChanged if edited.",
+      "captions": [
+        {
+          "s": 530.0,
+          "e": 546.0,
+          "text": "Edit a file after scan, before quarantine.",
+          "hi": "after scan"
+        },
+        {
+          "s": 546.0,
+          "e": 563.0,
+          "text": "That gap is a classic TOCTOU race condition.",
+          "hi": "TOCTOU race"
+        },
+        {
+          "s": 563.0,
+          "e": 580.0,
+          "text": "FileChanged aborts the move if metadata drifted.",
+          "hi": "FileChanged"
+        },
+        {
+          "s": 580.0,
+          "e": 596.0,
+          "text": "Guardrail blocks protected system path rules.",
+          "hi": "Guardrail"
+        }
+      ]
+    },
+    {
+      "start": 596.0,
+      "end": 664.0,
+      "focus": "11. Lock-Free Progress Atomics",
+      "activeNode": "prg",
+      "activeEdge": "e4",
+      "anchor": "crates/safedupes-core/src/scanner.rs:Progress:26",
+      "highlightLine": 30,
+      "code": [
+        [
+          26,
+          "pub struct Progress {"
+        ],
+        [
+          27,
+          "  pub files_seen: AtomicU64,"
+        ],
+        [
+          28,
+          "  pub files_hashed: AtomicU64,"
+        ],
+        [
+          30,
+          "  pub cancelled: AtomicBool,"
+        ],
+        [
+          39,
+          "  pub fn is_cancelled(&self) -> bool { /* Relaxed */ }"
+        ]
+      ],
+      "callout": "Ordering::Relaxed atomics keep Rayon hashing fast with zero lock contention.",
+      "captions": [
+        {
+          "s": 596.0,
+          "e": 613.0,
+          "text": "Rayon hashes files across all CPU cores.",
+          "hi": "Rayon"
+        },
+        {
+          "s": 613.0,
+          "e": 630.0,
+          "text": "A global Mutex would kill parallel throughput.",
+          "hi": "global Mutex"
+        },
+        {
+          "s": 630.0,
+          "e": 647.0,
+          "text": "Progress uses AtomicU64 and AtomicBool.",
+          "hi": "AtomicU64"
+        },
+        {
+          "s": 647.0,
+          "e": 664.0,
+          "text": "Ordering::Relaxed avoids cache stalls safely.",
+          "hi": "Ordering::Relaxed"
+        }
+      ]
+    },
+    {
+      "start": 664.0,
+      "end": 730.63,
+      "focus": "12. Snapshot, Globs & Synthesis",
+      "activeNode": "prg",
+      "activeEdge": null,
+      "anchor": "crates/safedupes-core/src/scanner.rs:glob_match:70",
+      "highlightLine": 70,
+      "code": [
+        [
+          43,
+          "pub fn snapshot(&self) -> ProgressSnapshot"
+        ],
+        [
+          60,
+          "pub struct ProgressSnapshot { pub files_seen: u64 }"
+        ],
+        [
+          70,
+          "pub fn glob_match(pattern: &str, name: &str) -> bool"
+        ],
+        [
+          81,
+          "  '*' => (0..=n.len()).any(|s| glob_here(&p[1..], &n[s..]))"
+        ],
+        [
+          95,
+          "pub fn glob_match_any(patterns: &[String], name: &str)"
+        ]
+      ],
+      "callout": "Immutable UI snapshots + zero-dep glob pruning complete Level 1.",
+      "captions": [
+        {
+          "s": 664.0,
+          "e": 681.0,
+          "text": "snapshot() hands the UI an immutable copy.",
+          "hi": "ProgressSnapshot"
+        },
+        {
+          "s": 681.0,
+          "e": 698.0,
+          "text": "glob_match prunes dirs with zero extra crates.",
+          "hi": "glob_match"
+        },
+        {
+          "s": 698.0,
+          "e": 714.0,
+          "text": "Five contracts anchor all of safedupes-core.",
+          "hi": "Five contracts"
+        },
+        {
+          "s": 714.0,
+          "e": 730.63,
+          "text": "Open the Paper Study Lab to lock in Level 1.",
+          "hi": "Paper Study Lab"
+        }
+      ]
+    }
+  ]
+};
+
+(function initMotionPlayer(data) {
+  const params = new URLSearchParams(window.location.search);
+  const style = params.get("style");
+  if (style && ["obsidian", "paper", "chalk"].includes(style)) {
+    document.documentElement.setAttribute("data-style", style);
+  }
+  if (params.get("render") === "1" || navigator.webdriver) document.body.classList.add("render-mode");
+
+  const camGroup = document.getElementById("camGroup");
+  const nodeMap = Object.fromEntries(data.nodes.map((n) => [n.id, n]));
+  const ns = "http://www.w3.org/2000/svg";
+
+  const defs = document.createElementNS(ns, "defs");
+  defs.innerHTML = `<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/></marker>`;
+  document.getElementById("flowSvg").insertBefore(defs, camGroup);
+
+  const edgePaths = {};
+  data.edges.forEach((e) => {
+    const a = nodeMap[e.from], b = nodeMap[e.to];
+    let d;
+    if (a.y === b.y && a.x < b.x) d = `M ${a.x + a.w} ${a.y + a.h / 2} L ${b.x - 4} ${b.y + b.h / 2}`;
+    else if (a.y === b.y && a.x > b.x) d = `M ${a.x} ${a.y + a.h / 2} L ${b.x + b.w + 4} ${b.y + b.h / 2}`;
+    else {
+      const x1 = a.x + a.w / 2, y1 = a.y + a.h, x2 = b.x + b.w / 2, y2 = b.y - 4;
+      d = `M ${x1} ${y1} C ${x1} ${y1 + 55}, ${x2} ${y2 - 55}, ${x2} ${y2}`;
+    }
+    const base = document.createElementNS(ns, "path");
+    base.setAttribute("d", d); base.setAttribute("class", "edge-base");
+    camGroup.appendChild(base);
+
+    const active = document.createElementNS(ns, "path");
+    active.setAttribute("d", d); active.setAttribute("class", "edge-active");
+    active.setAttribute("marker-end", "url(#arrow)");
+    camGroup.appendChild(active);
+
+    const dot = document.createElementNS(ns, "circle");
+    dot.setAttribute("r", "5.5"); dot.setAttribute("class", "packet-dot");
+    camGroup.appendChild(dot);
+
+    edgePaths[e.id] = { active, dot, len: active.getTotalLength() || 120 };
+  });
+
+  data.nodes.forEach((n) => {
+    const g = document.createElementNS(ns, "g");
+    g.setAttribute("class", "node-group"); g.setAttribute("id", `node-${n.id}`);
+    g.innerHTML = `
+      <rect class="node-box" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10"></rect>
+      <text class="node-title" x="${n.x + n.w / 2}" y="${n.y + 46}" text-anchor="middle">${n.title}</text>
+      <text class="node-sub" x="${n.x + n.w / 2}" y="${n.y + 76}" text-anchor="middle">${n.sub}</text>
+    `;
+    camGroup.appendChild(g);
+  });
+
+  const totalDuration = data.beats[data.beats.length - 1].end;
+  const scrubber = document.getElementById("scrubber");
+  scrubber.max = String(totalDuration);
+  let lastBeatIdx = -1;
+
+  function renderAt(t) {
+    const clamped = Math.max(0, Math.min(totalDuration, Number(t) || 0));
+    let idx = data.beats.findIndex((b) => clamped >= b.start && clamped < b.end);
+    if (idx === -1) idx = data.beats.length - 1;
+    const beat = data.beats[idx];
+    const localT = clamped - beat.start;
+    const beatDur = Math.max(0.1, beat.end - beat.start);
+    const enterP = easeOutExpo(clamp01(localT / 0.85));
+
+    // Continuous subtle camera push toward active node (camera_never_static)
+    const targetNode = nodeMap[beat.activeNode];
+    const cx = targetNode.x + targetNode.w / 2;
+    const cy = targetNode.y + targetNode.h / 2;
+    const drift = (localT / beatDur) * 0.04;
+    const zoom = 1.05 + enterP * 0.08 + drift;
+    const panX = (410 - cx) * 0.22 * enterP;
+    const panY = (215 - cy) * 0.22 * enterP + Math.sin(clamped * 1.4) * 2.5;
+    camGroup.setAttribute("transform", `translate(${410 + panX}, ${215 + panY}) scale(${zoom}) translate(-410, -215)`);
+
+    // Active node emphasis + dimmed context
+    data.nodes.forEach((n) => {
+      const el = document.getElementById(`node-${n.id}`);
+      const isActive = n.id === beat.activeNode;
+      el.classList.toggle("active", isActive);
+      el.setAttribute("opacity", isActive ? "1" : "0.28");
+    });
+
+    // Traveling data packet + path draw on active edge
+    Object.entries(edgePaths).forEach(([eid, obj]) => {
+      if (eid === beat.activeEdge) {
+        const drawP = easeOutExpo(clamp01(localT / 0.9));
+        obj.active.setAttribute("opacity", "1");
+        obj.active.setAttribute("stroke-dasharray", `${obj.len}`);
+        obj.active.setAttribute("stroke-dashoffset", `${obj.len * (1 - drawP)}`);
+        const pktP = (localT * 0.55) % 1;
+        const pt = obj.active.getPointAtLength(obj.len * pktP);
+        obj.dot.setAttribute("cx", pt.x);
+        obj.dot.setAttribute("cy", pt.y);
+        obj.dot.setAttribute("opacity", "1");
+      } else {
+        obj.active.setAttribute("opacity", "0");
+        obj.dot.setAttribute("opacity", "0");
+      }
+    });
+
+    document.getElementById("focusLabel").textContent = beat.focus;
+    document.getElementById("codeAnchor").textContent = beat.anchor;
+    document.getElementById("calloutText").textContent = beat.callout;
+
+    // Rebuild code lines on beat change, animate staggered entrance deterministically
+    const lens = document.getElementById("codeLens");
+    if (idx !== lastBeatIdx) {
+      lastBeatIdx = idx;
+      lens.innerHTML = "";
+      beat.code.slice(0, 6).forEach(([ln, text]) => {
+        const row = document.createElement("div");
+        row.className = "code-line" + (ln === beat.highlightLine ? " highlight" : "");
+        row.innerHTML = `<span class="ln">${String(ln).padStart(3, " ")}</span><span></span>`;
+        row.querySelectorAll("span")[1].textContent = text;
+        lens.appendChild(row);
+      });
+    }
+    Array.from(lens.children).forEach((row, ri) => {
+      const p = easeOutExpo(clamp01((localT - ri * 0.08) / 0.45));
+      row.style.opacity = String(p);
+      row.style.transform = `translateX(${(1 - p) * 18}px)`;
+    });
+
+    // Transcript-synced timed auto-captions (clean phrase snap + 1 highlighted term)
+    const cap = beat.captions.find((c) => clamped >= c.s && clamped < c.e) || beat.captions[beat.captions.length - 1];
+    const capEl = document.getElementById("captionText");
+    const capP = easeOutExpo(clamp01((clamped - cap.s) / 0.32));
+    capEl.style.opacity = String(capP);
+    capEl.style.transform = `translateY(${(1 - capP) * 8}px)`;
+    if (cap.hi && cap.text.includes(cap.hi)) {
+      const parts = cap.text.split(cap.hi);
+      capEl.innerHTML = "";
+      capEl.appendChild(document.createTextNode(parts[0]));
+      const span = document.createElement("span");
+      span.className = "hi"; span.textContent = cap.hi;
+      capEl.appendChild(span);
+      capEl.appendChild(document.createTextNode(parts.slice(1).join(cap.hi)));
+    } else {
+      capEl.textContent = cap.text;
+    }
+
+    scrubber.value = String(clamped);
+    document.getElementById("timeLabel").textContent = `${clamped.toFixed(1)}s`;
+  }
+
+  let currentTime = 0, playing = false, lastFrame = 0;
+  function tick(now) {
+    if (!playing) return;
+    currentTime += (now - lastFrame) / 1000;
+    lastFrame = now;
+    if (currentTime >= totalDuration) { currentTime = totalDuration; playing = false; document.getElementById("playBtn").textContent = "Play"; }
+    renderAt(currentTime);
+    if (playing) requestAnimationFrame(tick);
+  }
+  document.getElementById("playBtn").addEventListener("click", () => {
+    playing = !playing;
+    if (playing && currentTime >= totalDuration) currentTime = 0;
+    document.getElementById("playBtn").textContent = playing ? "Pause" : "Play";
+    if (playing) { lastFrame = performance.now(); requestAnimationFrame(tick); }
+  });
+  scrubber.addEventListener("input", (e) => { currentTime = Number(e.target.value); renderAt(currentTime); });
+  const styleSelect = document.getElementById("styleSelect");
+  styleSelect.value = document.documentElement.getAttribute("data-style") || "obsidian";
+  styleSelect.addEventListener("change", (e) => document.documentElement.setAttribute("data-style", e.target.value));
+
+  window.__MOTION = {
+    duration: totalDuration,
+    seek(t) { document.body.classList.add("render-mode"); currentTime = Number(t) || 0; renderAt(currentTime); }
+  };
+  renderAt(0);
+})(MODULE_DATA);
+</script>
+</body>
+</html>
